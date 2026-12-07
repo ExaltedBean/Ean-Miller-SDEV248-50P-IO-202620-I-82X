@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxj5jtm0r4vij"]
+
+[ext_resource type="PackedScene" uid="uid://4os0awiafc27" path="res://Model Assets/twelve ball.blend" id="1_etyww"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0rg8a"]
+friction = 0.2
+bounce = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h8aii"]
+radius = 0.029
+
+[node name="Ball12" type="RigidBody3D" unique_id=1915782243]
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_0rg8a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357075825]
+shape = SubResource("SphereShape3D_h8aii")
+
+[node name="twelve ball" parent="." unique_id=377268204 instance=ExtResource("1_etyww")]

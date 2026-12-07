@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1vjk5pjxrmo4"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://d01kbjcp6mlp3" path="res://PoolBallPhysics.tres" id="1_erjdh"]
+[ext_resource type="PackedScene" uid="uid://lqduomfb8aw" path="res://Model Assets/Cue ball.blend" id="1_gvgw5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h8aii"]
+radius = 0.029
+
+[node name="BallCue" type="RigidBody3D" unique_id=1915782243]
+mass = 0.16
+physics_material_override = ExtResource("1_erjdh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357075825]
+shape = SubResource("SphereShape3D_h8aii")
+
+[node name="Cue ball" parent="." unique_id=1400643053 instance=ExtResource("1_gvgw5")]

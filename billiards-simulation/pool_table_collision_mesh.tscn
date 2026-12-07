@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b5dbsbxstdf37"]
+
+[ext_resource type="PackedScene" uid="uid://d2d1hs362hems" path="res://Model Assets/Pool table.blend" id="1_esr2p"]
+
+[node name="Pool table" unique_id=114521503 instance=ExtResource("1_esr2p")]

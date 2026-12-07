@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c3thmet6l01nt"]
+
+[ext_resource type="PackedScene" uid="uid://p6suosyqjacw" path="res://Model Assets/One ball.blend" id="1_rt3kj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0rg8a"]
+friction = 0.2
+bounce = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h8aii"]
+radius = 0.029
+
+[node name="Ball1" type="RigidBody3D" unique_id=1915782243]
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_0rg8a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357075825]
+shape = SubResource("SphereShape3D_h8aii")
+
+[node name="One ball" parent="." unique_id=1421820109 instance=ExtResource("1_rt3kj")]

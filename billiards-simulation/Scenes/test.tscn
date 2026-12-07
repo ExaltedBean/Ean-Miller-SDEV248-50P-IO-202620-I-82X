@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://6w6w5fqjx5td"]
+
+[ext_resource type="PackedScene" uid="uid://c02hppnjt4ijx" path="res://Scenes/table.tscn" id="1_qc4db"]
+[ext_resource type="PackedScene" uid="uid://c2fs362smjwo6" path="res://Scenes/cue.tscn" id="2_ys1qc"]
+[ext_resource type="PackedScene" uid="uid://1vjk5pjxrmo4" path="res://Scenes/ball_cue.tscn" id="3_2ocox"]
+[ext_resource type="PackedScene" uid="uid://c3thmet6l01nt" path="res://Scenes/ball_1.tscn" id="3_35xla"]
+[ext_resource type="Script" uid="uid://cnoqk81t5jfs0" path="res://ball.gd" id="4_n0wup"]
+[ext_resource type="PackedScene" uid="uid://ccs8jtte8n2ho" path="res://Scenes/ball_2.tscn" id="5_kuf18"]
+[ext_resource type="PhysicsMaterial" uid="uid://d01kbjcp6mlp3" path="res://PoolBallPhysics.tres" id="5_q8sys"]
+[ext_resource type="PackedScene" uid="uid://dwlfu2qih8t4t" path="res://Scenes/ball_3.tscn" id="6_q8sys"]
+[ext_resource type="PackedScene" uid="uid://hcnavwvbrspk" path="res://Scenes/ball_4.tscn" id="7_n0wup"]
+[ext_resource type="PackedScene" uid="uid://c01mmiy47aoc" path="res://Scenes/ball_5.tscn" id="8_wojap"]
+[ext_resource type="PackedScene" uid="uid://xqrex4i5oosm" path="res://Scenes/ball_6.tscn" id="9_copon"]
+[ext_resource type="PackedScene" uid="uid://dibankenu7l5x" path="res://Scenes/ball_7.tscn" id="10_wjyqs"]
+[ext_resource type="PackedScene" uid="uid://dy5c5xpwhawlq" path="res://Scenes/ball_8.tscn" id="11_kxtw2"]
+[ext_resource type="PackedScene" uid="uid://ded45tt6f28tq" path="res://Scenes/ball_9.tscn" id="12_kuf18"]
+[ext_resource type="PackedScene" uid="uid://bfp5tpwe58iku" path="res://Scenes/ball_10.tscn" id="12_rhq6j"]
+[ext_resource type="PackedScene" uid="uid://c5criy42j1h5o" path="res://Scenes/ball_11.tscn" id="13_pgu05"]
+[ext_resource type="PackedScene" uid="uid://cxj5jtm0r4vij" path="res://Scenes/ball_12.tscn" id="14_3nkef"]
+[ext_resource type="PackedScene" uid="uid://cvjxsesmi7xnv" path="res://Scenes/ball_13.tscn" id="15_vpf1r"]
+[ext_resource type="PackedScene" uid="uid://bfknm3vfe8or4" path="res://Scenes/ball_14.tscn" id="16_m64o6"]
+[ext_resource type="PackedScene" uid="uid://cwj1v8rovxbvg" path="res://Scenes/ball_15.tscn" id="17_55gk5"]
+
+[node name="GameMaster" type="Node3D" unique_id=1513456806]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=15065887]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="TableCamera" type="Camera3D" parent="." unique_id=2033486841 groups=["table_camera"]]
+transform = Transform3D(-1.4901159e-08, -1, -2.9802319e-08, 2.9802319e-08, -2.9802319e-08, 1, -1, 1.4901159e-08, 2.9802319e-08, 0, 1.3000001, 2.9802322e-08)
+fov = 65.0
+
+[node name="Cue" parent="." unique_id=2141409284 node_paths=PackedStringArray("aim_camera", "table_camera") groups=["cue"] instance=ExtResource("2_ys1qc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, 1)
+aim_camera = NodePath("AimCamera")
+table_camera = NodePath("../TableCamera")
+
+[node name="AimCamera" parent="Cue" index="0" unique_id=1129040971]
+transform = Transform3D(-1, 2.262668e-08, -8.444392e-08, 0, 0.9659258, 0.25881904, 8.742278e-08, 0.25881904, -0.9659258, 0.001, 0.15, -0.25)
+
+[node name="Table" parent="." unique_id=1248862477 instance=ExtResource("1_qc4db")]
+
+[node name="BallCue" parent="." unique_id=1915782243 groups=["cue_ball"] instance=ExtResource("3_2ocox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.65)
+script = ExtResource("4_n0wup")
+
+[node name="Ball1" parent="." unique_id=1807238829 groups=["balls"] instance=ExtResource("3_35xla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball2" parent="." unique_id=1146321133 groups=["balls"] instance=ExtResource("5_kuf18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.1, -0.2)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball3" parent="." unique_id=1522907869 groups=["balls"] instance=ExtResource("6_q8sys")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.1, -0.15)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball4" parent="." unique_id=1243829626 groups=["balls"] instance=ExtResource("7_n0wup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.1, -0.15)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball5" parent="." unique_id=127282062 groups=["balls"] instance=ExtResource("8_wojap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.1, -0.1)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball6" parent="." unique_id=1990178730 groups=["balls"] instance=ExtResource("9_copon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.1, -0.1)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball7" parent="." unique_id=715284173 groups=["balls"] instance=ExtResource("10_wjyqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.1, -0.2)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball8" parent="." unique_id=1815595830 groups=["balls"] instance=ExtResource("11_kxtw2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball9" parent="." unique_id=774088531 groups=["balls"] instance=ExtResource("12_kuf18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.1, -0.15)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball10" parent="." unique_id=1237478922 groups=["balls"] instance=ExtResource("12_rhq6j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.1, -0.15)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball11" parent="." unique_id=1012501258 groups=["balls"] instance=ExtResource("13_pgu05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.1, -0.05)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball12" parent="." unique_id=651699782 groups=["balls"] instance=ExtResource("14_3nkef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.1, -0.2)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball13" parent="." unique_id=804820061 groups=["balls"] instance=ExtResource("15_vpf1r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.2)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball14" parent="." unique_id=544876096 groups=["balls"] instance=ExtResource("16_m64o6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.1, -0.05)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[node name="Ball15" parent="." unique_id=1844419131 groups=["balls"] instance=ExtResource("17_55gk5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.1, -0.2)
+physics_material_override = ExtResource("5_q8sys")
+script = ExtResource("4_n0wup")
+
+[editable path="Cue"]
+[editable path="Cue/Pool Cue"]
+[editable path="Table"]
+[editable path="Table/Pool table"]
