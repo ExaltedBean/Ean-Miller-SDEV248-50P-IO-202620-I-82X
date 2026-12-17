@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cogugkec6ftme"]
+
+[ext_resource type="Texture2D" uid="uid://bdl2uq68gdfxc" path="res://Visual Assets/boulder.png" id="1_dty5o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h8aii"]
+radius = 25.019993
+
+[node name="Boulder" type="RigidBody2D" unique_id=333802126]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=787684327]
+texture = ExtResource("1_dty5o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1210733701]
+shape = SubResource("CircleShape2D_h8aii")

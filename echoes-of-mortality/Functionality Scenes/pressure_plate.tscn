@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bh7qoc8rd4spf"]
+
+[ext_resource type="Texture2D" uid="uid://jslx3eb00lca" path="res://Visual Assets/PressurePlate.png" id="1_0dryd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dryd"]
+atlas = ExtResource("1_0dryd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op53l"]
+atlas = ExtResource("1_0dryd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rg8a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dryd")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op53l")
+}],
+"loop": 1,
+"name": &"unpressed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
+size = Vector2(63, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
+size = Vector2(44, 20)
+
+[node name="PressurePlate" type="StaticBody2D" unique_id=1076017699]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574870044]
+position = Vector2(0, -26)
+sprite_frames = SubResource("SpriteFrames_0rg8a")
+animation = &"unpressed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488599001]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="CrateDetectionArea" type="Area2D" parent="." unique_id=1459920703]
+position = Vector2(0, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrateDetectionArea" unique_id=1140252397]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_h8aii")

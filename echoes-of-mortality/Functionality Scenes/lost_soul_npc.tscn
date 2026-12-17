@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c2urgl5c6j6hq"]
+
+[ext_resource type="Texture2D" uid="uid://bvt4kh3fb36tl" path="res://Visual Assets/SoulAnimations.png" id="1_fc7hn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hti12"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38gsi"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8fkc"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8swl"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnms8"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq2xp"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa2xl"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_schu1"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7onq"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa88j"]
+atlas = ExtResource("1_fc7hn")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rg8a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hti12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38gsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8fkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8swl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnms8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mq2xp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa2xl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_schu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7onq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa88j")
+}],
+"loop": 1,
+"name": &"talking",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
+size = Vector2(85, 82)
+
+[node name="LostSoul NPC" type="AnimatedSprite2D" unique_id=996666780]
+sprite_frames = SubResource("SpriteFrames_0rg8a")
+animation = &"talking"
+frame_progress = 0.33053735
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1450358750]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158393798]
+shape = SubResource("RectangleShape2D_h8aii")

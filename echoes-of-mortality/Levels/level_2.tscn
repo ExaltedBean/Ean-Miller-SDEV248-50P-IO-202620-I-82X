@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bwfjobpodm4h2"]
+
+[ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="1_kbe2v"]
+[ext_resource type="Texture2D" uid="uid://ch2kej0kech2t" path="res://Visual Assets/Castle Tileset.png" id="2_arsda"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dgq3b"]
+texture = ExtResource("1_kbe2v")
+texture_region_size = Vector2i(64, 64)
+2:1/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 19.2, 32, 19.2, 32, 32, -32, 32)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bcgyv"]
+texture = ExtResource("2_arsda")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -10.666666, 32, -10.666666, 32, 10.666668, -32, 10.666668)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(19.2, -32, 32, -32, 32, 32, -32, 32, -32, 19.2)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.545454, -32, -14.545454, 20.36364, -32, 20.36364, -32, 32, 32, 32, 32, 20.36364, 14.545456, 20.36364, 14.545456, -32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.545454, -32, 14.545456, -32, 14.545456, 32, -14.545454, 32)
+2:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_h8aii"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_dgq3b")
+sources/2 = SubResource("TileSetAtlasSource_bcgyv")
+
+[node name="Level2" type="Node2D" unique_id=1120871426]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1006500155]
+scale = Vector2(0.75, 0.75)
+tile_set = SubResource("TileSet_h8aii")
