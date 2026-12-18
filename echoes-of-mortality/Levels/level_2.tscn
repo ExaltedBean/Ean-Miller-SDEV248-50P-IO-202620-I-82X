@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bwfjobpodm4h2"]
 
+[ext_resource type="PackedScene" uid="uid://crvhcn4ckok41" path="res://Functionality Scenes/hud.tscn" id="1_dgq3b"]
 [ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="1_kbe2v"]
 [ext_resource type="Texture2D" uid="uid://ch2kej0kech2t" path="res://Visual Assets/Castle Tileset.png" id="2_arsda"]
+[ext_resource type="Texture2D" uid="uid://5lrgg6i34w6a" path="res://Visual Assets/castle background.png" id="4_bcgyv"]
+[ext_resource type="PackedScene" uid="uid://di7qlpgqlirwm" path="res://Functionality Scenes/MortalityKeeper.tscn" id="5_bcgyv"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dgq3b"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fbld2"]
 texture = ExtResource("1_kbe2v")
 texture_region_size = Vector2i(64, 64)
 2:1/0 = 0
@@ -25,7 +28,7 @@ texture_region_size = Vector2i(64, 64)
 3:2/0 = 0
 0:3/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bcgyv"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s275v"]
 texture = ExtResource("2_arsda")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -44,11 +47,27 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_h8aii"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_dgq3b")
-sources/2 = SubResource("TileSetAtlasSource_bcgyv")
+sources/1 = SubResource("TileSetAtlasSource_fbld2")
+sources/2 = SubResource("TileSetAtlasSource_s275v")
 
 [node name="Level2" type="Node2D" unique_id=1120871426]
+
+[node name="HUD" parent="." unique_id=1102704447 instance=ExtResource("1_dgq3b")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1006500155]
 scale = Vector2(0.75, 0.75)
 tile_set = SubResource("TileSet_h8aii")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1193546098]
+scroll_scale = Vector2(0.01, 0.01)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=439436720]
+position = Vector2(591.5, 330)
+scale = Vector2(19.484375, 11.3125)
+texture = ExtResource("4_bcgyv")
+
+[node name="MortalityKeeper" parent="." unique_id=1574425691 instance=ExtResource("5_bcgyv")]
+position = Vector2(66, 518)
+
+[node name="Camera2D" type="Camera2D" parent="MortalityKeeper" unique_id=1224060400]
+zoom = Vector2(2, 2)

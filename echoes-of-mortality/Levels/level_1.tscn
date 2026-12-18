@@ -1,7 +1,11 @@
-[gd_scene format=3 uid="uid://cc6oyt3bpg4d"]
+[gd_scene format=4 uid="uid://cc6oyt3bpg4d"]
 
 [ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="1_dilhk"]
+[ext_resource type="Texture2D" uid="uid://coqtcmx83mvlb" path="res://Visual Assets/Forgotten Village Background.png" id="1_rf6l5"]
+[ext_resource type="PackedScene" uid="uid://crvhcn4ckok41" path="res://Functionality Scenes/hud.tscn" id="1_syshm"]
 [ext_resource type="Texture2D" uid="uid://ch2kej0kech2t" path="res://Visual Assets/Castle Tileset.png" id="2_3mhv4"]
+[ext_resource type="PackedScene" uid="uid://di7qlpgqlirwm" path="res://Functionality Scenes/MortalityKeeper.tscn" id="4_syshm"]
+[ext_resource type="PackedScene" uid="uid://c2urgl5c6j6hq" path="res://Functionality Scenes/lost_soul_npc.tscn" id="6_rfktq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dgq3b"]
 texture = ExtResource("1_dilhk")
@@ -49,6 +53,26 @@ sources/2 = SubResource("TileSetAtlasSource_bcgyv")
 
 [node name="Level1" type="Node2D" unique_id=1120871426]
 
+[node name="HUD" parent="." unique_id=1102704447 instance=ExtResource("1_syshm")]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=422911525]
+position = Vector2(582, 355.50003)
+scale = Vector2(5.241667, 4.9687505)
+texture = ExtResource("1_rf6l5")
+
+[node name="Parallax2D" type="Parallax2D" parent="Background" unique_id=1376418376]
+scroll_scale = Vector2(0.01, 0.01)
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1006500155]
 scale = Vector2(0.75, 0.75)
+tile_map_data = PackedByteArray("AAAAAAwAAQAAAAAAAAABAAwAAQAAAAAAAAACAAwAAQAAAAAAAAADAAwAAQAAAAAAAAAEAAwAAQAAAAAAAAAFAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAQAAwAAQAAAAAAAAARAAwAAQAAAAAAAAASAAwAAQAAAAAAAAATAAwAAQAAAAAAAAAUAAwAAQAAAAAAAAAVAAwAAQAAAAAAAAAWAAwAAQAAAAAAAAAXAAwAAQAAAAAAAAAAAA0AAQACAAAAAAABAA0AAQACAAAAAAACAA0AAQACAAAAAAADAA0AAQACAAAAAAAEAA0AAQACAAAAAAAFAA0AAQACAAAAAAAGAA0AAQACAAAAAAAHAA0AAQACAAAAAAAIAA0AAQACAAAAAAAJAA0AAQACAAAAAAAKAA0AAQACAAAAAAALAA0AAQACAAAAAAAMAA0AAQACAAAAAAANAA0AAQACAAAAAAAOAA0AAQACAAAAAAAPAA0AAQACAAAAAAAQAA0AAQACAAAAAAARAA0AAQACAAAAAAASAA0AAQACAAAAAAATAA0AAQACAAAAAAAUAA0AAQACAAAAAAAVAA0AAQACAAAAAAAWAA0AAQACAAAAAAAXAA0AAQACAAAAAAAAAA4AAQACAAAAAAABAA4AAQACAAAAAAACAA4AAQACAAAAAAADAA4AAQACAAAAAAAEAA4AAQACAAAAAAAFAA4AAQACAAAAAAAGAA4AAQACAAAAAAAHAA4AAQACAAAAAAAIAA4AAQACAAAAAAAJAA4AAQACAAAAAAAKAA4AAQACAAAAAAALAA4AAQACAAAAAAAMAA4AAQACAAAAAAANAA4AAQACAAAAAAAOAA4AAQACAAAAAAAPAA4AAQACAAAAAAAQAA4AAQACAAAAAAARAA4AAQACAAAAAAASAA4AAQACAAAAAAATAA4AAQACAAAAAAAUAA4AAQACAAAAAAAVAA4AAQACAAAAAAAWAA4AAQACAAAAAAAXAA4AAQACAAAAAAA=")
 tile_set = SubResource("TileSet_h8aii")
+
+[node name="Player" parent="." unique_id=1574425691 instance=ExtResource("4_syshm")]
+position = Vector2(82, 541)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1853417969]
+zoom = Vector2(2, 2)
+
+[node name="LostSoul NPC" parent="." unique_id=996666780 instance=ExtResource("6_rfktq")]
+position = Vector2(513, 526)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://crvhcn4ckok41"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1102704447]
+
+[node name="Heath" type="Label" parent="." unique_id=744883493]
+offset_left = 10.0
+offset_right = 132.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 25
+text = "Health: 10"
+
+[node name="Cooldown" type="Label" parent="." unique_id=2134716898]
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 258.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 20
+text = "Attack Cooldown Timer: 0"

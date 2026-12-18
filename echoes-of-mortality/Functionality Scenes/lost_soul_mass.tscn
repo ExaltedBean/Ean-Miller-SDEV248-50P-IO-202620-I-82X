@@ -913,14 +913,35 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
+size = Vector2(43, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drdpb"]
+size = Vector2(216, 146)
+
 [node name="LostSoulMass" type="CharacterBody2D" unique_id=245269346]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1556922454]
 position = Vector2(11, -25)
 sprite_frames = SubResource("SpriteFrames_0rg8a")
-animation = &"death"
-frame = 8
-frame_progress = 0.5240572
+animation = &"far_attack"
+frame_progress = 0.55061924
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261533421]
 shape = SubResource("RectangleShape2D_h8aii")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1829157863]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=441150297]
+position = Vector2(34.5, 0)
+shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=616136591]
+wait_time = 5.0
+one_shot = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=367755059]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=89346239]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_drdpb")

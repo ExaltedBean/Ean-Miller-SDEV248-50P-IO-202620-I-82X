@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bslo5hbs8p1n6"]
+
+[ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="1_7m7in"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53rre"]
+atlas = ExtResource("1_7m7in")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugqk5"]
+atlas = ExtResource("1_7m7in")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rg8a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53rre")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugqk5")
+}],
+"loop": 1,
+"name": &"inactive",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
+size = Vector2(44, 35)
+
+[node name="Shrine" type="Area2D" unique_id=2141381047]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1478006383]
+position = Vector2(0, -22)
+sprite_frames = SubResource("SpriteFrames_0rg8a")
+animation = &"active"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=80768630]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_h8aii")

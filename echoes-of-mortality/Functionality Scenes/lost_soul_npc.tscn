@@ -89,11 +89,12 @@ animations = [{
 size = Vector2(85, 82)
 
 [node name="LostSoul NPC" type="AnimatedSprite2D" unique_id=996666780]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0rg8a")
 animation = &"talking"
 frame_progress = 0.33053735
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1450358750]
+[node name="InteractArea" type="Area2D" parent="." unique_id=1450358750]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158393798]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=158393798]
 shape = SubResource("RectangleShape2D_h8aii")

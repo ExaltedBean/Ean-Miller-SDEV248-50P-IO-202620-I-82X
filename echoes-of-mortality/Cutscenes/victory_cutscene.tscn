@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://co72dmnlf7twm"]
+
+[ext_resource type="Script" uid="uid://ca64i5gk15xfc" path="res://Scripts/victory_cutscene.gd" id="1_gaoj1"]
+[ext_resource type="Texture2D" uid="uid://c4tnf2gofiwsq" path="res://Visual Assets/Tiled Beach Battle.png" id="2_pk86x"]
+[ext_resource type="Texture2D" uid="uid://ma0mrpw4tcao" path="res://Visual Assets/MortalityKeeperAttackorSpellAnimation.png" id="3_g036o"]
+
+[node name="victory cutscene" type="Control" unique_id=1637953663]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gaoj1")
+
+[node name="background" type="Sprite2D" parent="." unique_id=978032810]
+position = Vector2(587.25, 335.25)
+scale = Vector2(1.4286563, 1.1085578)
+texture = ExtResource("2_pk86x")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1738671282]
+position = Vector2(136, 469)
+scale = Vector2(4, 4)
+texture = ExtResource("3_g036o")
+region_enabled = true
+region_rect = Rect2(203.20001, 185.927, 52.80002, 98.50897)
+
+[node name="ExitButton" type="Button" parent="." unique_id=391539155]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -31.0
+offset_right = 63.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Quit and Retire"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1999604087]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 27.0
+offset_right = 1143.0
+offset_bottom = 556.0
+theme_override_font_sizes/normal_font_size = 25
+text = "Hooray! You managed to defeat the Eternal Warden and end the cycle of unnatural immortality.
+
+Death will surely be pleased with your work, as are the populace for restoring them back to their original selves. With the immortality spell undone, the citizens will no longer suffer endlessly and lose themselves to time. The corruption will steadily leave this land as the world recovers from the effects of the spell.
+
+Hopefully future kings will take to heart just how dangerous pride and greed can be. That applies to eldritch phenomena as well.
+
+With this feat, you can now retire from your job as Mortality Keeper. "
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

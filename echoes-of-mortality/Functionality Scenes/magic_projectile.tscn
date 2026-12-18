@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cydq1c7tnr01o"]
+
+[ext_resource type="Texture2D" uid="uid://c4rxtfd000h4d" path="res://Visual Assets/EternalWardenSpellSpriteSheet.png" id="1_bs0ta"]
+[ext_resource type="Script" uid="uid://dmon8v2podjda" path="res://Functionality Scenes/magic_projectile.gd" id="1_goshq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_goshq"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36ch1"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eykbt"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd3bh"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o335l"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fdx0"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68l2h"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oim0v"]
+atlas = ExtResource("1_bs0ta")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h8aii"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_goshq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36ch1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eykbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd3bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o335l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fdx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68l2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oim0v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
+size = Vector2(108, 50)
+
+[node name="MagicProjectile" type="Area2D" unique_id=1356617756]
+script = ExtResource("1_goshq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328211747]
+sprite_frames = SubResource("SpriteFrames_h8aii")
+frame_progress = 0.12528932
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344117945]
+position = Vector2(7, 11)
+shape = SubResource("RectangleShape2D_0rg8a")

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b1450oboftna3"]
+
+[ext_resource type="Texture2D" uid="uid://c4tnf2gofiwsq" path="res://Visual Assets/Tiled Beach Battle.png" id="1_mvugk"]
+[ext_resource type="Script" uid="uid://d11x7s0so460e" path="res://Scripts/intro_cutscene.gd" id="1_we0aj"]
+[ext_resource type="Texture2D" uid="uid://em82wtpso8c6" path="res://Visual Assets/MortalityKeeperWalkAnimation.png" id="2_we0aj"]
+
+[node name="Intro cutscene" type="Control" unique_id=1101121636]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_we0aj")
+
+[node name="background" type="Sprite2D" parent="." unique_id=974702124]
+position = Vector2(580.25, 332.5)
+scale = Vector2(1.3953626, 1.0380349)
+texture = ExtResource("1_mvugk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=293172869]
+position = Vector2(189, 489)
+scale = Vector2(5, 5)
+texture = ExtResource("2_we0aj")
+region_enabled = true
+region_rect = Rect2(164.00002, 285.464, 57.600006, 71.51599)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=796041957]
+layout_mode = 0
+offset_left = 372.0
+offset_top = 21.0
+offset_right = 1128.0
+offset_bottom = 499.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Long ago, a prideful king saught to make his mark on the world, so he did everything he could to be remembered for as long as possible. Unfortunately, the king realized that he would inevitably be forgotten after his passing, which drove him to take drastic measures.
+
+He ordered his men to aquire knowledge, not matter how forbidden, searching for the key to immortality no matter where it may come from. 
+
+When he finally found his answer within an eldritch spellbook, he did not hesitate. The prideful king cast the spell of immortality within, and it had dire conseqences. 
+
+The spell took his vast kingdom as a sacrifice, razing the lands, corrupting the populace, reducing all that he had built to rubble. 
+
+In the end, he got his immortality, and so too did everyone else in his kingdom, but they would never be the same again. Now everyone in the world is lives as an immortal undead or spirit in some form or another. Many have lost their minds while others barely hold onto them.
+
+There is only one way to end the cycle of immortality... defeat the Eternal Warden of the Echoes of Mortality. 
+
+You are the Mortality Keeper. A servant of Death whose duty is to end unnatural immortality and to ensure that all things end as they should. Death has tasked you with slaying the Eternal Warden and anyone else who might try to maintain the cycle of unnatural immortality."
+
+[node name="StartButton" type="Button" parent="." unique_id=1286573775]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 595.0
+offset_right = 875.0
+offset_bottom = 645.0
+theme_override_font_sizes/font_size = 30
+text = "Press to Start"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://di7qlpgqlirwm"]
 
 [ext_resource type="Texture2D" uid="uid://ma0mrpw4tcao" path="res://Visual Assets/MortalityKeeperAttackorSpellAnimation.png" id="1_6mrn3"]
+[ext_resource type="Script" uid="uid://bb5mjd4j7b6pm" path="res://Scripts/player.gd" id="1_eytm6"]
 [ext_resource type="Texture2D" uid="uid://cl6j8d3i6i5j1" path="res://Visual Assets/MortalityKeeperDefeatAnimation.png" id="2_eytm6"]
 [ext_resource type="Texture2D" uid="uid://b72ye5eia5e8e" path="res://Visual Assets/MortalityKeeperHoverDescentAnimation.png" id="3_ecy5g"]
 [ext_resource type="Texture2D" uid="uid://cntaktnh04q47" path="res://Visual Assets/MortalityKeeperHoverJumpAnimation.png" id="4_bka1b"]
@@ -635,17 +636,25 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
 size = Vector2(19, 48)
 
-[node name="Player" type="CharacterBody2D" unique_id=1574425691]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
+size = Vector2(65.5, 48)
+
+[node name="MortalityKeeper" type="CharacterBody2D" unique_id=1574425691]
+script = ExtResource("1_eytm6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=451196955]
 position = Vector2(2.9999998, 0.99999994)
 scale = Vector2(0.89, 0.89)
 sprite_frames = SubResource("SpriteFrames_h8aii")
-animation = &"spell"
-frame_progress = 0.5514363
+animation = &"attack"
+frame_progress = 0.39273655
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408101072]
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_h8aii")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1911406858]
+[node name="ImpulseArea" type="Area2D" parent="." unique_id=1937589674]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImpulseArea" unique_id=218647855]
+position = Vector2(22.25, 1)
+shape = SubResource("RectangleShape2D_0rg8a")
