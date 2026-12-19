@@ -1,18 +1,85 @@
 [gd_scene format=3 uid="uid://crvhcn4ckok41"]
 
+[ext_resource type="Script" uid="uid://csx4wtrq8udui" path="res://Scripts/hud.gd" id="1_1uwxt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drdpb"]
+bg_color = Color(0.003921569, 0.047058824, 0.28235295, 0.3529412)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.42874536, 0.009888848, 0.5125644, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgkwf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rltvr"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hf6p2"]
+bg_color = Color(0.5247754, 0.53936386, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rfeq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tntfy"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.007843138, 0.8, 0.8, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=1102704447]
+script = ExtResource("1_1uwxt")
 
-[node name="Heath" type="Label" parent="." unique_id=744883493]
-offset_left = 10.0
-offset_right = 132.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 25
-text = "Health: 10"
+[node name="HUDPanel" type="PanelContainer" parent="." unique_id=845164800]
+offset_right = 220.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_drdpb")
 
-[node name="Cooldown" type="Label" parent="." unique_id=2134716898]
-offset_left = 10.0
-offset_top = 30.0
-offset_right = 258.0
-offset_bottom = 58.0
-theme_override_font_sizes/font_size = 20
-text = "Attack Cooldown Timer: 0"
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDPanel" unique_id=181115930]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="HUDPanel/VBoxContainer" unique_id=63662509]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hgkwf")
+text = "Health"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="HUDPanel/VBoxContainer" unique_id=1893721802]
+custom_minimum_size = Vector2(200, 18)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_rltvr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hf6p2")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="ImpulseLabel" type="Label" parent="HUDPanel/VBoxContainer" unique_id=320523283]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_7rfeq")
+text = "Impulse: Ready"
+horizontal_alignment = 1
+
+[node name="ReversalLabel" type="Label" parent="HUDPanel/VBoxContainer" unique_id=738927040]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_tntfy")
+text = "Reversal: Ready"
+horizontal_alignment = 1

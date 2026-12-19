@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://cogugkec6ftme"]
 
 [ext_resource type="Texture2D" uid="uid://bdl2uq68gdfxc" path="res://Visual Assets/boulder.png" id="1_dty5o"]
+[ext_resource type="Script" uid="uid://bqe62buui6pud" path="res://Scripts/boulder.gd" id="1_qe3rm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rfktq"]
+friction = 0.4
+bounce = 0.1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h8aii"]
 radius = 25.019993
 
 [node name="Boulder" type="RigidBody2D" unique_id=333802126]
+collision_layer = 8
+collision_mask = 15
+physics_material_override = SubResource("PhysicsMaterial_rfktq")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp_mode = 1
+linear_damp = 0.5
+script = ExtResource("1_qe3rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=787684327]
 texture = ExtResource("1_dty5o")

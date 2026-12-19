@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cydq1c7tnr01o"]
 
 [ext_resource type="Texture2D" uid="uid://c4rxtfd000h4d" path="res://Visual Assets/EternalWardenSpellSpriteSheet.png" id="1_bs0ta"]
-[ext_resource type="Script" uid="uid://dmon8v2podjda" path="res://Functionality Scenes/magic_projectile.gd" id="1_goshq"]
+[ext_resource type="Script" uid="uid://dmon8v2podjda" path="res://Scripts/magic_projectile.gd" id="1_goshq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_goshq"]
 atlas = ExtResource("1_bs0ta")
@@ -71,6 +71,8 @@ animations = [{
 size = Vector2(108, 50)
 
 [node name="MagicProjectile" type="Area2D" unique_id=1356617756]
+collision_layer = 16
+collision_mask = 3
 script = ExtResource("1_goshq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328211747]

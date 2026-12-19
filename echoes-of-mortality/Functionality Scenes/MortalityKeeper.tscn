@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://di7qlpgqlirwm"]
 
 [ext_resource type="Texture2D" uid="uid://ma0mrpw4tcao" path="res://Visual Assets/MortalityKeeperAttackorSpellAnimation.png" id="1_6mrn3"]
-[ext_resource type="Script" uid="uid://bb5mjd4j7b6pm" path="res://Scripts/player.gd" id="1_eytm6"]
+[ext_resource type="Script" uid="uid://bb5mjd4j7b6pm" path="res://Scripts/MortalityKeeper.gd" id="1_eytm6"]
 [ext_resource type="Texture2D" uid="uid://cl6j8d3i6i5j1" path="res://Visual Assets/MortalityKeeperDefeatAnimation.png" id="2_eytm6"]
 [ext_resource type="Texture2D" uid="uid://b72ye5eia5e8e" path="res://Visual Assets/MortalityKeeperHoverDescentAnimation.png" id="3_ecy5g"]
 [ext_resource type="Texture2D" uid="uid://cntaktnh04q47" path="res://Visual Assets/MortalityKeeperHoverJumpAnimation.png" id="4_bka1b"]
@@ -389,7 +389,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3rvu6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -466,7 +466,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_71hxu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"defeat",
 "speed": 8.0
 }, {
@@ -599,7 +599,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ha5qu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"spell",
 "speed": 10.0
 }, {
@@ -639,17 +639,18 @@ size = Vector2(19, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
 size = Vector2(65.5, 48)
 
-[node name="MortalityKeeper" type="CharacterBody2D" unique_id=1574425691]
+[node name="MortalityKeeper" type="CharacterBody2D" unique_id=1574425691 groups=["player"]]
+collision_layer = 2
+collision_mask = 13
 script = ExtResource("1_eytm6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=451196955]
 position = Vector2(2.9999998, 0.99999994)
 scale = Vector2(0.89, 0.89)
 sprite_frames = SubResource("SpriteFrames_h8aii")
-animation = &"attack"
-frame_progress = 0.39273655
+animation = &"spell"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408101072]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408101072 groups=["player"]]
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_h8aii")
 

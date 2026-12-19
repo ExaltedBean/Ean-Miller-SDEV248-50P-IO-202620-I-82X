@@ -6,6 +6,8 @@
 size = Vector2(65, 60)
 
 [node name="Crate" type="RigidBody2D" unique_id=572721394]
+collision_layer = 8
+collision_mask = 15
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=90233869]
 texture = ExtResource("1_0oavo")
