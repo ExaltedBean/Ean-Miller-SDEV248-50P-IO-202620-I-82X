@@ -70,15 +70,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
 size = Vector2(108, 50)
 
-[node name="MagicProjectile" type="Area2D" unique_id=1356617756]
+[node name="MagicProjectile" type="Area2D" unique_id=1356617756 groups=["magie_projectiles"]]
 collision_layer = 16
-collision_mask = 3
+collision_mask = 2
 script = ExtResource("1_goshq")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328211747]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328211747 groups=["magie_projectiles"]]
 sprite_frames = SubResource("SpriteFrames_h8aii")
 frame_progress = 0.12528932
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344117945]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344117945 groups=["magie_projectiles"]]
 position = Vector2(7, 11)
 shape = SubResource("RectangleShape2D_0rg8a")

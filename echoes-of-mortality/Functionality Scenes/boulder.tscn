@@ -18,7 +18,7 @@ continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 4
 linear_damp_mode = 1
-linear_damp = 0.5
+linear_damp = 0.7
 script = ExtResource("1_qe3rm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=787684327]

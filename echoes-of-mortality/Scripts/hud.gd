@@ -9,6 +9,7 @@ extends CanvasLayer
 
 @export var ready_color: Color = Color(0.5, 1.0, 1.0)
 @export var cooldown_color: Color = Color(0.7, 0.7, 0.8)
+@export var defeated_color: Color = Color(1.0, 0.3, 0.4)
 
 
 # ==========================================
@@ -16,10 +17,22 @@ extends CanvasLayer
 # ==========================================
 
 @onready var hud_panel: PanelContainer = $HUDPanel
-@onready var health_label: Label = $HUDPanel/VBoxContainer/HealthLabel
-@onready var health_bar: ProgressBar = $HUDPanel/VBoxContainer/HealthBar
-@onready var impulse_label: Label = $HUDPanel/VBoxContainer/ImpulseLabel
-@onready var reversal_label: Label = $HUDPanel/VBoxContainer/ReversalLabel
+
+@onready var health_label: Label = (
+	$HUDPanel/VBoxContainer/HealthLabel
+)
+
+@onready var health_bar: ProgressBar = (
+	$HUDPanel/VBoxContainer/HealthBar
+)
+
+@onready var impulse_label: Label = (
+	$HUDPanel/VBoxContainer/ImpulseLabel
+)
+
+@onready var reversal_label: Label = (
+	$HUDPanel/VBoxContainer/ReversalLabel
+)
 
 
 # ==========================================
@@ -39,26 +52,37 @@ var reversal_remaining: float = 0.0
 
 func _ready() -> void:
 
-	# Allows the HUD to animate while the
-	# rest of the game is paused.
+	# Keep HUD active while the world is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	# Find the Mortality Keeper.
 	player = get_tree().get_first_node_in_group(
-        "player"
+		"player"
 	) as CharacterBody2D
 
 	if player == null:
 		push_warning(
-            "HUD could not find MortalityKeeper."
+			"HUD could not find MortalityKeeper."
 		)
 		return
 
-	# Connect player signals.
+	# Connect health and defeat signals.
 	player.health_changed.connect(update_health)
-	player.player_defeated.connect(start_defeat_display)
 
-	# Initialize health.
+	player.player_defeated.connect(
+		start_defeat_display
+	)
+
+	# Connect ability cooldown signals.
+	player.impulse_cooldown_started.connect(
+		start_impulse_cooldown
+	)
+
+	player.reversal_cooldown_started.connect(
+		start_reversal_cooldown
+	)
+
+	# Initialize health display.
 	update_health(
 		player.current_health,
 		player.maximum_health
@@ -78,7 +102,7 @@ func update_health(
 ) -> void:
 
 	health_bar.min_value = 0
-	health_bar.max_value = maximum_health
+	health_bar.max_value = maxf(maximum_health, 1)
 	health_bar.value = current_health
 
 	health_label.text = (
@@ -98,12 +122,13 @@ func _process(delta: float) -> void:
 	if defeat_started:
 		return
 
-	# Reduce remaining cooldown times.
+	# Count down Impulse cooldown.
 	impulse_remaining = maxf(
 		impulse_remaining - delta,
 		0.0
 	)
 
+	# Count down Reversal cooldown.
 	reversal_remaining = maxf(
 		reversal_remaining - delta,
 		0.0
@@ -114,10 +139,14 @@ func _process(delta: float) -> void:
 
 func update_ability_labels() -> void:
 
+	# --------------------------------------
 	# IMPULSE
-	if impulse_remaining <= 0:
+	# --------------------------------------
+
+	if impulse_remaining <= 0.0:
 
 		impulse_label.text = "IMPULSE [SPACE]: READY"
+
 		impulse_label.add_theme_color_override(
 			"font_color",
 			ready_color
@@ -127,8 +156,8 @@ func update_ability_labels() -> void:
 
 		impulse_label.text = (
 			"IMPULSE [SPACE]: " +
-			str(snappedf(impulse_remaining, 0.1)) +
-            "s"
+			"%.1f" % impulse_remaining +
+			"s"
 		)
 
 		impulse_label.add_theme_color_override(
@@ -136,10 +165,14 @@ func update_ability_labels() -> void:
 			cooldown_color
 		)
 
+	# --------------------------------------
 	# REVERSAL
-	if reversal_remaining <= 0:
+	# --------------------------------------
+
+	if reversal_remaining <= 0.0:
 
 		reversal_label.text = "REVERSAL [Q]: READY"
+
 		reversal_label.add_theme_color_override(
 			"font_color",
 			ready_color
@@ -149,8 +182,8 @@ func update_ability_labels() -> void:
 
 		reversal_label.text = (
 			"REVERSAL [Q]: " +
-			str(snappedf(reversal_remaining, 0.1)) +
-            "s"
+			"%.1f" % reversal_remaining +
+			"s"
 		)
 
 		reversal_label.add_theme_color_override(
@@ -165,13 +198,21 @@ func update_ability_labels() -> void:
 
 func start_impulse_cooldown(duration: float) -> void:
 
+	if defeat_started:
+		return
+
 	impulse_remaining = maxf(duration, 0.0)
+
 	update_ability_labels()
 
 
 func start_reversal_cooldown(duration: float) -> void:
 
+	if defeat_started:
+		return
+
 	reversal_remaining = maxf(duration, 0.0)
+
 	update_ability_labels()
 
 
@@ -190,32 +231,39 @@ func start_defeat_display() -> void:
 	impulse_label.hide()
 	reversal_label.hide()
 
-	# Update the health display.
+	# Update health display.
 	health_label.text = "HEALTH DEPLETED"
 
 	health_label.add_theme_color_override(
 		"font_color",
-		Color(1.0, 0.3, 0.4)
+		defeated_color
 	)
 
-	# Ensure the health bar is empty.
+	# Empty the health bar.
 	health_bar.value = 0
 
-	# Calculate screen center.
+	# Wait for the panel layout to update
+	# after hiding the cooldown labels.
+	await get_tree().process_frame
+
+	if not is_inside_tree():
+		return
+
+	# Determine the viewport center.
 	var viewport_size: Vector2 = (
 		get_viewport().get_visible_rect().size
 	)
 
-	# Calculate the panel's target position.
+	# Set the pivot to the panel's center.
+	hud_panel.pivot_offset = hud_panel.size / 2.0
+
+	# Calculate the centered position.
 	var target_position: Vector2 = (
 		viewport_size / 2.0
 		- hud_panel.size / 2.0
-)
+	)
 
-	# Scale around the panel's center.
-	hud_panel.pivot_offset = hud_panel.size / 2.0
-
-	# Create defeat animation.
+	# Create the defeat animation.
 	var tween: Tween = create_tween()
 
 	tween.set_pause_mode(
@@ -224,18 +272,22 @@ func start_defeat_display() -> void:
 
 	tween.set_parallel(true)
 
-	# Move HUD to screen center.
+	# Move the panel to screen center.
 	tween.tween_property(
 		hud_panel,
 		"position",
 		target_position,
 		defeat_animation_duration
-	).set_trans(Tween.TRANS_SINE)
+	).set_trans(Tween.TRANS_SINE).set_ease(
+		Tween.EASE_IN_OUT
+	)
 
-	# Enlarge HUD.
+	# Enlarge the health display.
 	tween.tween_property(
 		hud_panel,
 		"scale",
 		Vector2.ONE * defeat_display_scale,
 		defeat_animation_duration
-	).set_trans(Tween.TRANS_SINE)
+	).set_trans(Tween.TRANS_SINE).set_ease(
+		Tween.EASE_IN_OUT
+	)

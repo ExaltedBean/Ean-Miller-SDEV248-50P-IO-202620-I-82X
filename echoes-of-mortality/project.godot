@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Echoes of Mortality"
+run/main_scene="uid://b1450oboftna3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+SaveManager="*uid://c6enfuibs82m8"
 
 [display]
 
@@ -22,6 +27,8 @@ window/stretch/aspect="expand"
 [global_group]
 
 player=""
+crates=""
+magie_projectiles=""
 
 [input]
 
@@ -61,6 +68,7 @@ spell={
 
 [layer_names]
 
+2d_render/layer_10="Dialogue"
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemies"

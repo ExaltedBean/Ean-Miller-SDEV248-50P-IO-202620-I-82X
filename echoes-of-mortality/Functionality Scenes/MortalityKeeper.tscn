@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://ma0mrpw4tcao" path="res://Visual Assets/MortalityKeeperAttackorSpellAnimation.png" id="1_6mrn3"]
 [ext_resource type="Script" uid="uid://bb5mjd4j7b6pm" path="res://Scripts/MortalityKeeper.gd" id="1_eytm6"]
+[ext_resource type="AudioStream" uid="uid://7ef76gwefnfw" path="res://Sounds/MortalityKeeperImpulse.mp3" id="2_bbnet"]
 [ext_resource type="Texture2D" uid="uid://cl6j8d3i6i5j1" path="res://Visual Assets/MortalityKeeperDefeatAnimation.png" id="2_eytm6"]
 [ext_resource type="Texture2D" uid="uid://b72ye5eia5e8e" path="res://Visual Assets/MortalityKeeperHoverDescentAnimation.png" id="3_ecy5g"]
+[ext_resource type="AudioStream" uid="uid://7yik51lxquax" path="res://Sounds/Reversal.mp3" id="3_hic5m"]
 [ext_resource type="Texture2D" uid="uid://cntaktnh04q47" path="res://Visual Assets/MortalityKeeperHoverJumpAnimation.png" id="4_bka1b"]
 [ext_resource type="Texture2D" uid="uid://b1skx4gutlq63" path="res://Visual Assets/MortalityKeeperIdleAnimation.png" id="5_cekl3"]
 [ext_resource type="Texture2D" uid="uid://bn4vd7fgvpwgv" path="res://Visual Assets/MortalityKeeperRunAnimation.png" id="6_xog8l"]
@@ -601,7 +603,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"spell",
-"speed": 10.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -637,16 +639,19 @@ animations = [{
 size = Vector2(19, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rg8a"]
-size = Vector2(65.5, 48)
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drdpb"]
+size = Vector2(150, 110)
 
 [node name="MortalityKeeper" type="CharacterBody2D" unique_id=1574425691 groups=["player"]]
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("1_eytm6")
+impulse_sound = ExtResource("2_bbnet")
+reversal_sound = ExtResource("3_hic5m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=451196955]
-position = Vector2(2.9999998, 0.99999994)
-scale = Vector2(0.89, 0.89)
 sprite_frames = SubResource("SpriteFrames_h8aii")
 animation = &"spell"
 
@@ -655,7 +660,20 @@ position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_h8aii")
 
 [node name="ImpulseArea" type="Area2D" parent="." unique_id=1937589674]
+collision_layer = 0
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ImpulseArea" unique_id=218647855]
-position = Vector2(22.25, 1)
+position = Vector2(38, -23)
 shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="ReversalArea" type="Area2D" parent="." unique_id=744394300]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReversalArea" unique_id=1302004748]
+position = Vector2(45.25, -22.75)
+shape = SubResource("RectangleShape2D_drdpb")
+
+[node name="AbilityAudio" type="AudioStreamPlayer2D" parent="." unique_id=1111744313]
+max_distance = 700.0

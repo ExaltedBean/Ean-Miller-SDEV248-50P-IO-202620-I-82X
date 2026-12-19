@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://byrbfstq51fkn"]
 
 [ext_resource type="Texture2D" uid="uid://b1c0jphp07ylh" path="res://Visual Assets/Crate.png" id="1_0oavo"]
+[ext_resource type="Script" uid="uid://4qodpa837x4m" path="res://Scripts/crate.gd" id="1_h5f5n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
 size = Vector2(65, 60)
 
-[node name="Crate" type="RigidBody2D" unique_id=572721394]
+[node name="Crate" type="RigidBody2D" unique_id=572721394 groups=["crates"]]
 collision_layer = 8
 collision_mask = 15
+script = ExtResource("1_h5f5n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=90233869]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=90233869 groups=["crates"]]
 texture = ExtResource("1_0oavo")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1630658941]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1630658941 groups=["crates"]]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_h8aii")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bh7qoc8rd4spf"]
 
 [ext_resource type="Texture2D" uid="uid://jslx3eb00lca" path="res://Visual Assets/PressurePlate.png" id="1_0dryd"]
+[ext_resource type="Script" uid="uid://dgpx4xd5st1g0" path="res://Scripts/pressure_plate.gd" id="1_op53l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dryd"]
 atlas = ExtResource("1_0dryd")
@@ -16,7 +17,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0dryd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"pressed",
 "speed": 5.0
 }, {
@@ -24,7 +25,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_op53l")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"unpressed",
 "speed": 5.0
 }]
@@ -33,14 +34,15 @@ animations = [{
 size = Vector2(63, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8aii"]
-size = Vector2(44, 20)
+size = Vector2(44, 12)
 
 [node name="PressurePlate" type="StaticBody2D" unique_id=1076017699]
+script = ExtResource("1_op53l")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574870044]
 position = Vector2(0, -26)
 sprite_frames = SubResource("SpriteFrames_0rg8a")
-animation = &"unpressed"
+animation = &"pressed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488599001]
 position = Vector2(0, 3)
@@ -48,7 +50,9 @@ shape = SubResource("RectangleShape2D_0rg8a")
 
 [node name="CrateDetectionArea" type="Area2D" parent="." unique_id=1459920703]
 position = Vector2(0, 6)
+collision_layer = 0
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CrateDetectionArea" unique_id=1140252397]
-position = Vector2(0, -10)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_h8aii")

@@ -1,497 +1,498 @@
-[gd_scene format=3 uid="uid://c3ls2hatvq1k5"]
+[gd_scene format=3 uid="uid://cxki6k6ffnphm"]
 
-[ext_resource type="Texture2D" uid="uid://bvlq76o8h10g" path="res://Visual Assets/LostSoulMass.png" id="1_ctl6x"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_icewc"]
+load_path = "res://.godot/imported/LostSoulMass.png-f1a4090bde292446fcb1761fb4019c00.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c5u10"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6y44x"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dn0ip"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nwrf4"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wig7l"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8a2yt"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_anvfs"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8sxxd"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0toq2"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_05pf8"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wk7t3"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qyd5j"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bp0i4"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7p2n2"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a0wyy"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qn3p6"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4ega"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l8fq5"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1dmn"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mb04n"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_86fqx"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wjavj"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 640, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7eder"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 640, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_52vv2"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vyg44"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vore5"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ebbc"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tdjjq"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifn54"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_18sv1"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uc3cx"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dkf1s"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3kos7"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70pen"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bri3e"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqnix"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nytfd"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6o007"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlk3v"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ot0m"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kdnec"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0ti6"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_krk5j"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ajp0l"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hgx1f"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6k54"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fmld8"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rr01g"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_doys1"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_28slk"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pmaja"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jmj3h"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4p6ng"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xcp7"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qkkeu"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dunx6"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f862x"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wldyc"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m50m6"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 320, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rqy8l"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t655a"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0trf"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mvb0k"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gqap0"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_frx0v"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 384, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dopc8"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_asvxa"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_33p70"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w08bi"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v852k"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_23s0t"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2teta"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ktkvr"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iq3ep"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xp6pm"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mo7jx"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8a8ig"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3w2bw"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xqquv"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_174ju"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_msx01"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xlvsg"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 576, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y55ve"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j2sxb"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5ivq"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awl1w"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mhe3q"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_svy3h"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhvv3"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 448, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dsld6"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wphwe"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aatlk"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 512, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nrra2"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tmclt"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rtcn0"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ey4l"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r25am"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5od0o"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kfcej"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqo81"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wep5l"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_byhg5"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hud0"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yrl5t"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jhe35"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oknrq"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1cvp"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2r0rb"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ps4aa"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 256, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1kb21"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjw5i"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 0, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdbn5"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a85mu"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inyfh"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 64, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gk6y2"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fua4h"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rsg3s"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8eoha"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(321, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cp82h"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(428, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sl6dk"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(535, 128, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w1do7"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(0, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f35ca"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(107, 192, 107, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dbmm3"]
-atlas = ExtResource("1_ctl6x")
+atlas = SubResource("CompressedTexture2D_icewc")
 region = Rect2(214, 192, 107, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0rg8a"]

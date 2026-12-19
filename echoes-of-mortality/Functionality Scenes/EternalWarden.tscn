@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://qcmesekiktrw"]
 
+[ext_resource type="Script" uid="uid://bsa28dic2ye4l" path="res://Scripts/eternal_warden.gd" id="1_1bp33"]
 [ext_resource type="Texture2D" uid="uid://cbn8fwvuhsycl" path="res://Visual Assets/EternalWardenAttackSpriteSheet.png" id="1_cxru2"]
 [ext_resource type="Texture2D" uid="uid://bub11xuoc7qbp" path="res://Visual Assets/EternalWardenDeathSpriteSheet.png" id="2_1bp33"]
 [ext_resource type="Texture2D" uid="uid://cncw7ejsblufy" path="res://Visual Assets/EternalWardenIdleSpriteSheet.png" id="3_6drbb"]
@@ -161,17 +162,41 @@ region = Rect2(512, 0, 128, 128)
 atlas = ExtResource("4_fx2up")
 region = Rect2(128, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_74ody"]
-atlas = ExtResource("4_fx2up")
-region = Rect2(256, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bp33"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(0, 256, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cl6ua"]
-atlas = ExtResource("4_fx2up")
+[sub_resource type="AtlasTexture" id="AtlasTexture_6drbb"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fx2up"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp7sp"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlhrt"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehshu"]
+atlas = ExtResource("1_cxru2")
 region = Rect2(384, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_m51yf"]
-atlas = ExtResource("4_fx2up")
-region = Rect2(512, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkkow"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da2xc"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6q2m"]
+atlas = ExtResource("1_cxru2")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4g2u"]
 atlas = ExtResource("1_cxru2")
@@ -255,7 +280,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qvgv8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -296,7 +321,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j8gcu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -345,7 +370,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qfb1x")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"take_damage",
 "speed": 6.0
 }, {
@@ -354,17 +379,35 @@ animations = [{
 "texture": SubResource("AtlasTexture_tuf6s")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_74ody")
+"texture": SubResource("AtlasTexture_1bp33")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cl6ua")
+"texture": SubResource("AtlasTexture_6drbb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_m51yf")
+"texture": SubResource("AtlasTexture_fx2up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kp7sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlhrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehshu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkkow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_da2xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6q2m")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"teleport_arrive",
-"speed": 8.0
+"speed": 9.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -397,7 +440,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_asgis")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"teleport_leave",
 "speed": 12.0
 }]
@@ -406,15 +449,19 @@ animations = [{
 size = Vector2(75, 73)
 
 [node name="EternalWarden" type="Node2D" unique_id=1710294201]
+script = ExtResource("1_1bp33")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=861203318]
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_h8aii")
 animation = &"teleport_arrive"
-frame_progress = 0.20935112
+frame = 9
+frame_progress = 1.0
 
-[node name="DamageArea2D" type="Area2D" parent="." unique_id=702613355]
+[node name="DamageArea" type="Area2D" parent="." unique_id=702613355]
+collision_layer = 0
+collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea2D" unique_id=1004604338]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1004604338]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_0rg8a")

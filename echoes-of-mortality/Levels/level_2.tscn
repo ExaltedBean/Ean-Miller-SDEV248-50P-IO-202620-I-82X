@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ch2kej0kech2t" path="res://Visual Assets/Castle Tileset.png" id="2_arsda"]
 [ext_resource type="Texture2D" uid="uid://5lrgg6i34w6a" path="res://Visual Assets/castle background.png" id="4_bcgyv"]
 [ext_resource type="PackedScene" uid="uid://di7qlpgqlirwm" path="res://Functionality Scenes/MortalityKeeper.tscn" id="5_bcgyv"]
-[ext_resource type="Script" uid="uid://cm666b67i3c2y" path="res://Scripts/boulder_despawn.gd" id="6_fbld2"]
+[ext_resource type="Script" uid="uid://cm666b67i3c2y" path="res://Scripts/fall_zone.gd" id="6_fbld2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fbld2"]
 texture = ExtResource("1_kbe2v")
@@ -59,17 +59,17 @@ size = Vector2(5000, 64)
 
 [node name="HUD" parent="." unique_id=1102704447 instance=ExtResource("1_dgq3b")]
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1927975660]
+scroll_scale = Vector2(0.01, 0.01)
+
+[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=1280017639]
+scale = Vector2(18.125, 10.203125)
+texture = ExtResource("4_bcgyv")
+centered = false
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1006500155]
 scale = Vector2(0.75, 0.75)
 tile_set = SubResource("TileSet_h8aii")
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1193546098]
-scroll_scale = Vector2(0.01, 0.01)
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=439436720]
-position = Vector2(652, 397)
-scale = Vector2(21.375, 13.40625)
-texture = ExtResource("4_bcgyv")
 
 [node name="MortalityKeeper" parent="." unique_id=1574425691 instance=ExtResource("5_bcgyv")]
 position = Vector2(66, 518)
@@ -77,11 +77,15 @@ position = Vector2(66, 518)
 [node name="Camera2D" type="Camera2D" parent="MortalityKeeper" unique_id=1224060400]
 zoom = Vector2(2, 2)
 
-[node name="BoulderDespawn" type="Area2D" parent="." unique_id=16499670]
+[node name="FallZone" type="Area2D" parent="." unique_id=16499670 node_paths=PackedStringArray("player_spawn")]
 collision_layer = 32
-collision_mask = 8
+collision_mask = 10
 script = ExtResource("6_fbld2")
+player_spawn = NodePath("../PlayerSpawn")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BoulderDespawn" unique_id=1730942054]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=1730942054]
 position = Vector2(2189, 775)
 shape = SubResource("RectangleShape2D_s275v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1042975230]
+position = Vector2(111, 517)

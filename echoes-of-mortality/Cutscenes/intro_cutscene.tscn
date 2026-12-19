@@ -52,11 +52,22 @@ You are the Mortality Keeper. A servant of Death whose duty is to end unnatural 
 
 [node name="StartButton" type="Button" parent="." unique_id=1286573775]
 layout_mode = 0
-offset_left = 520.0
+offset_left = 364.0
 offset_top = 595.0
-offset_right = 875.0
+offset_right = 719.0
 offset_bottom = 645.0
 theme_override_font_sizes/font_size = 30
 text = "Press to Start"
 
+[node name="ContinueButton" type="Button" parent="." unique_id=350292035]
+layout_mode = 0
+offset_left = 763.0
+offset_top = 596.0
+offset_right = 1118.0
+offset_bottom = 646.0
+theme_override_font_sizes/font_size = 30
+text = "Press to Continue"
+
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ContinueButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

@@ -1,0 +1,161 @@
+[gd_scene format=4 uid="uid://dfuvjrexlywlg"]
+
+[ext_resource type="Script" uid="uid://bvp8cspajoi00" path="res://Scripts/boss_arena.gd" id="1_xmjvl"]
+[ext_resource type="Texture2D" uid="uid://5lrgg6i34w6a" path="res://Visual Assets/castle background.png" id="2_0b7jd"]
+[ext_resource type="PackedScene" uid="uid://cydq1c7tnr01o" path="res://Functionality Scenes/magic_projectile.tscn" id="2_lpo76"]
+[ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="3_lpo76"]
+[ext_resource type="Texture2D" uid="uid://ch2kej0kech2t" path="res://Visual Assets/Castle Tileset.png" id="4_8t7pg"]
+[ext_resource type="PackedScene" uid="uid://di7qlpgqlirwm" path="res://Functionality Scenes/MortalityKeeper.tscn" id="5_cq1om"]
+[ext_resource type="PackedScene" uid="uid://crvhcn4ckok41" path="res://Functionality Scenes/hud.tscn" id="6_wyr0m"]
+[ext_resource type="PackedScene" uid="uid://qcmesekiktrw" path="res://Functionality Scenes/EternalWarden.tscn" id="7_tox42"]
+[ext_resource type="Script" uid="uid://cm666b67i3c2y" path="res://Scripts/fall_zone.gd" id="8_6vop5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdiin"]
+texture = ExtResource("3_lpo76")
+texture_region_size = Vector2i(64, 64)
+2:1/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 19.2, 32, 19.2, 32, 32, -32, 32)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6rm8m"]
+texture = ExtResource("4_8t7pg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -10.666666, 32, -10.666666, 32, 10.666668, -32, 10.666668)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(19.2, -32, 32, -32, 32, 32, -32, 32, -32, 19.2)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.545454, -32, -14.545454, 20.36364, -32, 20.36364, -32, 32, 32, 32, 32, 20.36364, 14.545456, 20.36364, 14.545456, -32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.545454, -32, 14.545456, -32, 14.545456, 32, -14.545454, 32)
+2:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4godo"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/1 = SubResource("TileSetAtlasSource_jdiin")
+sources/2 = SubResource("TileSetAtlasSource_6rm8m")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8356q"]
+size = Vector2(5000, 64)
+
+[node name="BossArena" type="Node2D" unique_id=450271010]
+script = ExtResource("1_xmjvl")
+projectile_scene = ExtResource("2_lpo76")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1181819016]
+position = Vector2(570.5, 317.5)
+scale = Vector2(18.828125, 10.921875)
+texture = ExtResource("2_0b7jd")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1682014199]
+scale = Vector2(0.75, 0.75)
+tile_map_data = PackedByteArray("AAAAAAsAAgAAAAAAAAAEAAsAAgAAAAAAAAAFAAsAAgAAAAAAAAAGAAsAAgAAAAAAAAABAAsAAgAAAAAAAAACAAsAAgAAAAAAAAADAAsAAgAAAAAAAAAHAAsAAgAAAAAAAAAIAAsAAgAAAAAAAAAJAAsAAgAAAAAAAAAKAAsAAgAAAAAAAAALAAsAAgAAAAAAAAAMAAsAAgAAAAAAAAANAAsAAgAAAAAAAAAOAAsAAgAAAAAAAAAPAAsAAgAAAAAAAAAQAAsAAgAAAAAAAAARAAsAAgAAAAAAAAASAAsAAgAAAAAAAAATAAsAAgAAAAAAAAAUAAsAAgAAAAAAAAAVAAsAAgAAAAAAAAAWAAsAAgAAAAAAAAAXAAsAAgAAAAAAAAAAAAwAAgAAAAAAAAAAAA0AAgAAAAAAAAABAAwAAgAAAAAAAAABAA0AAgAAAAAAAAACAAwAAgAAAAAAAAACAA0AAgAAAAAAAAADAAwAAgAAAAAAAAADAA0AAgAAAAAAAAAEAAwAAgAAAAAAAAAEAA0AAgAAAAAAAAAFAAwAAgAAAAAAAAAFAA0AAgAAAAAAAAAGAAwAAgAAAAAAAAAGAA0AAgAAAAAAAAAHAAwAAgAAAAAAAAAHAA0AAgAAAAAAAAAIAAwAAgAAAAAAAAAIAA0AAgAAAAAAAAAJAAwAAgAAAAAAAAAJAA0AAgAAAAAAAAAKAAwAAgAAAAAAAAAKAA0AAgAAAAAAAAALAAwAAgAAAAAAAAALAA0AAgAAAAAAAAAMAAwAAgAAAAAAAAAMAA0AAgAAAAAAAAANAAwAAgAAAAAAAAANAA0AAgAAAAAAAAAOAAwAAgAAAAAAAAAOAA0AAgAAAAAAAAAPAAwAAgAAAAAAAAAPAA0AAgAAAAAAAAAQAAwAAgAAAAAAAAAQAA0AAgAAAAAAAAARAAwAAgAAAAAAAAARAA0AAgAAAAAAAAASAAwAAgAAAAAAAAASAA0AAgAAAAAAAAATAAwAAgAAAAAAAAATAA0AAgAAAAAAAAAUAAwAAgAAAAAAAAAUAA0AAgAAAAAAAAAVAAwAAgAAAAAAAAAVAA0AAgAAAAAAAAAWAAwAAgAAAAAAAAAWAA0AAgAAAAAAAAAXAAwAAgAAAAAAAAAXAA0AAgAAAAAAAAAAAAoAAgAAAAEAAAAXAAoAAgAAAAEAAAAAAAEAAgAAAAEAADAXAAEAAgAAAAEAADAAAAkAAgABAAEAAAAAAAgAAgABAAEAAAAAAAcAAgABAAEAAAAAAAYAAgABAAEAAAAAAAUAAgABAAEAAAAAAAQAAgABAAEAAAAAAAMAAgABAAEAAAAAAAIAAgABAAEAAAAXAAkAAgABAAEAAAAXAAgAAgABAAEAAAAXAAcAAgABAAEAAAAXAAYAAgABAAEAAAAXAAUAAgABAAEAAAAXAAQAAgABAAEAAAAXAAMAAgABAAEAAAAXAAIAAgABAAEAAAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAHAAAAAgAAAAAAAAAIAAAAAgAAAAAAAAAPAAAAAgAAAAAAAAAQAAAAAgAAAAAAAAARAAAAAgAAAAAAAAASAAAAAgAAAAAAAAATAAAAAgAAAAAAAAAUAAAAAgAAAAAAAAAVAAAAAgAAAAAAAAAWAAAAAgAAAAAAAAAXAAAAAgAAAAAAAAADAAcAAgABAAAAAAAEAAcAAgABAAAAAAAFAAcAAgABAAAAAAAGAAcAAgABAAAAAAAKAAcAAgABAAAAAAALAAcAAgABAAAAAAAMAAcAAgABAAAAAAANAAcAAgABAAAAAAARAAcAAgABAAAAAAASAAcAAgABAAAAAAATAAcAAgABAAAAAAAUAAcAAgABAAAAAAA=")
+tile_set = SubResource("TileSet_4godo")
+
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1798482905]
+position = Vector2(575, 324)
+
+[node name="MortalityKeeper" parent="." unique_id=1574425691 instance=ExtResource("5_cq1om")]
+position = Vector2(93, 478)
+movement_speed = 200.0
+air_acceleration = 1300.0
+jump_velocity = -495.0
+falling_gravity = 500.0
+apex_gravity = 350.0
+apex_threshold = 35.0
+maximum_fall_speed = 230.0
+impulse_strength = 750.0
+impulse_upward_strength = -400.0
+
+[node name="HUD" parent="." unique_id=1102704447 instance=ExtResource("6_wyr0m")]
+
+[node name="EternalWarden" parent="." unique_id=2075646083 instance=ExtResource("7_tox42")]
+
+[node name="BossPositions" type="Node2D" parent="." unique_id=1920219591]
+
+[node name="VulnerablePosition" type="Marker2D" parent="BossPositions" unique_id=247890030]
+position = Vector2(1072, 296)
+
+[node name="VulnerablePosition2" type="Marker2D" parent="BossPositions" unique_id=1292232260]
+position = Vector2(75, 285)
+
+[node name="SafePosition" type="Marker2D" parent="BossPositions" unique_id=1279027172]
+position = Vector2(553, 109)
+
+[node name="ProjectileSpawns" type="Node2D" parent="." unique_id=1957697151]
+
+[node name="Spawn1" type="Marker2D" parent="ProjectileSpawns" unique_id=1227654545]
+position = Vector2(90, -65)
+
+[node name="Spawn2" type="Marker2D" parent="ProjectileSpawns" unique_id=1486852841]
+position = Vector2(180, -65)
+
+[node name="Spawn3" type="Marker2D" parent="ProjectileSpawns" unique_id=70680468]
+position = Vector2(270, -65)
+
+[node name="Spawn4" type="Marker2D" parent="ProjectileSpawns" unique_id=455138382]
+position = Vector2(360, -65)
+
+[node name="Spawn5" type="Marker2D" parent="ProjectileSpawns" unique_id=675840002]
+position = Vector2(450, -65)
+
+[node name="Spawn6" type="Marker2D" parent="ProjectileSpawns" unique_id=471003578]
+position = Vector2(540, -65)
+
+[node name="Spawn7" type="Marker2D" parent="ProjectileSpawns" unique_id=295708662]
+position = Vector2(630, -65)
+
+[node name="Spawn8" type="Marker2D" parent="ProjectileSpawns" unique_id=454344764]
+position = Vector2(720, -65)
+
+[node name="Spawn9" type="Marker2D" parent="ProjectileSpawns" unique_id=1395646379]
+position = Vector2(810, -65)
+
+[node name="Spawn10" type="Marker2D" parent="ProjectileSpawns" unique_id=1949815632]
+position = Vector2(900, -65)
+
+[node name="Spawn11" type="Marker2D" parent="ProjectileSpawns" unique_id=1371875302]
+position = Vector2(990, -65)
+
+[node name="Spawn12" type="Marker2D" parent="ProjectileSpawns" unique_id=137091370]
+position = Vector2(1080, -65)
+
+[node name="ProjectileContainer" type="Node2D" parent="." unique_id=76680601]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=384053677]
+position = Vector2(563, 447)
+
+[node name="BoulderSpawn" type="Marker2D" parent="." unique_id=136635237]
+position = Vector2(645, -17)
+
+[node name="BoulderSpawn2" type="Marker2D" parent="." unique_id=1825797300]
+position = Vector2(510, -17)
+
+[node name="FallZone" type="Area2D" parent="." unique_id=611716888]
+collision_layer = 32
+collision_mask = 26
+script = ExtResource("8_6vop5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=1034546390]
+position = Vector2(2189, 775)
+shape = SubResource("RectangleShape2D_8356q")

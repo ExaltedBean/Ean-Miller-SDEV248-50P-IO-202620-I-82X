@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2fnyr5emrmsv"
+path="res://.godot/imported/Bound Knight Charging.mp3-f671dc6e35851804c1cf67eafd768887.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Bound Knight Charging.mp3"
+dest_files=["res://.godot/imported/Bound Knight Charging.mp3-f671dc6e35851804c1cf67eafd768887.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
