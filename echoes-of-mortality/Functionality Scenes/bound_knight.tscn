@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dbgbp84d1btn7" path="res://Visual Assets/energyburstSpriteSheet.png" id="2_ce4d7"]
 [ext_resource type="AudioStream" uid="uid://d2fnyr5emrmsv" path="res://Sounds/Bound Knight Charging.mp3" id="2_m7i5w"]
 [ext_resource type="AudioStream" uid="uid://nklb0iiqtco5" path="res://Sounds/Bound Knight Punch Sound.mp3" id="3_tupnf"]
+[ext_resource type="AudioStream" uid="uid://ci14qtrmk84dd" path="res://Sounds/bound knight death.mp3" id="4_tupnf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0yc6v"]
 atlas = ExtResource("1_wt7tu")
@@ -484,6 +485,7 @@ collision_mask = 3
 script = ExtResource("1_7ionn")
 charge_sound = ExtResource("2_m7i5w")
 launch_sound = ExtResource("3_tupnf")
+death_sound = ExtResource("4_tupnf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1814991422]
 position = Vector2(7, -9)

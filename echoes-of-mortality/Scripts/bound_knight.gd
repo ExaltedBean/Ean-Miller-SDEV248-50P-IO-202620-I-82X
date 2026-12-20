@@ -21,8 +21,6 @@ var attack_direction: int = 1
 
 @export var attack_interval: float = 3.0
 @export var launch_frame: int = 21
-
-# Charge sound duration in seconds.
 @export var charge_duration: float = 3.0
 
 
@@ -39,10 +37,10 @@ var attack_direction: int = 1
 
 @export var charge_sound: AudioStream
 @export var launch_sound: AudioStream
+@export var death_sound: AudioStream
 
-@onready var charge_audio: AudioStreamPlayer2D = $ChargeAudio
-@onready var launch_audio: AudioStreamPlayer2D = $LaunchAudio
-@export var launch_audio_offset: float = 0.15
+@export_range(0.5, 2.0, 0.05)
+var death_audio_pitch: float = 1.0
 
 
 # ==========================================
@@ -52,12 +50,16 @@ var attack_direction: int = 1
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var boulder_spawn: Marker2D = $BoulderSpawn
+
 @onready var damage_area: Area2D = $DamageArea2D
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
 
+@onready var charge_audio: AudioStreamPlayer2D = $ChargeAudio
+@onready var launch_audio: AudioStreamPlayer2D = $LaunchAudio
+
 
 # ==========================================
-# INTERNAL VARIABLES
+# STATE
 # ==========================================
 
 var is_attacking: bool = false
@@ -77,47 +79,40 @@ func _ready() -> void:
 
 	update_facing_direction()
 
-	# Configure attack timer.
 	attack_timer.one_shot = true
 	attack_timer.wait_time = attack_interval
 
 	attack_timer.timeout.connect(_start_attack)
 
-	# Connect animation signals.
 	sprite.frame_changed.connect(_on_frame_changed)
 	sprite.animation_finished.connect(_on_animation_finished)
 
-	# Connect damage detection.
 	damage_area.body_entered.connect(
 		_on_damage_area_body_entered
 	)
 
-	# Assign directional audio streams.
 	charge_audio.stream = charge_sound
 	launch_audio.stream = launch_sound
 
 	sprite.play("idle")
-
 	attack_timer.start()
 
 
 # ==========================================
-# DIRECTION CONTROL
+# DIRECTION
 # ==========================================
 
 func update_facing_direction() -> void:
 
-	# Original artwork faces right.
 	sprite.flip_h = attack_direction == -1
 
-	# Mirror boulder spawn.
 	boulder_spawn.position.x = (
 		original_spawn_x * attack_direction
 	)
 
 
 # ==========================================
-# ATTACK CYCLE
+# ATTACK
 # ==========================================
 
 func _start_attack() -> void:
@@ -128,38 +123,34 @@ func _start_attack() -> void:
 	is_attacking = true
 	has_launched = false
 
-	# Start the attack animation.
-	sprite.stop()
-	sprite.play("attack")
-
-	# Begin directional charge audio.
-	if charge_sound != null:
-		charge_audio.play()
-
-	# Synchronize animation frame 21
-	# with the end of the charge duration.
+	# Synchronize frame 21 with charge duration.
 	var frame_count: int = (
 		sprite.sprite_frames.get_frame_count("attack")
 	)
 
 	if frame_count > launch_frame and charge_duration > 0.0:
 
-		var frames_per_second: float = (
+		var fps: float = (
 			float(launch_frame + 1) / charge_duration
 		)
 
 		sprite.sprite_frames.set_animation_speed(
 			"attack",
-			frames_per_second
+			fps
 		)
 
-	# Handle immediate launch if frame 0 is selected.
+	sprite.stop()
+	sprite.play("attack")
+
+	if charge_sound != null:
+		charge_audio.play()
+
 	if launch_frame == 0:
 		spawn_and_launch_boulder()
 
 
 # ==========================================
-# ANIMATION FRAME DETECTION
+# ANIMATION FRAME
 # ==========================================
 
 func _on_frame_changed() -> void:
@@ -178,7 +169,7 @@ func _on_frame_changed() -> void:
 
 
 # ==========================================
-# SPAWN AND LAUNCH BOULDER
+# SPAWN AND LAUNCH
 # ==========================================
 
 func spawn_and_launch_boulder() -> void:
@@ -189,53 +180,38 @@ func spawn_and_launch_boulder() -> void:
 	has_launched = true
 
 	if boulder_scene == null:
-		push_warning(
-			"Bound Knight has no boulder scene assigned."
-		)
 		return
 
-	var new_boulder = boulder_scene.instantiate()
+	var boulder = boulder_scene.instantiate()
 
-	if not new_boulder is RigidBody2D:
-		push_error(
-			"Boulder scene must have a RigidBody2D root."
-		)
-		new_boulder.free()
+	if not boulder is RigidBody2D:
+		boulder.free()
 		return
 
-	# Add boulder to the current level.
-	get_tree().current_scene.add_child(new_boulder)
+	get_tree().current_scene.add_child(boulder)
 
-	# Position at mirrored spawn marker.
-	new_boulder.global_position = (
-		boulder_spawn.global_position
-	)
+	boulder.global_position = boulder_spawn.global_position
 
-	# Reset movement.
-	new_boulder.linear_velocity = Vector2.ZERO
-	new_boulder.angular_velocity = 0.0
+	boulder.linear_velocity = Vector2.ZERO
+	boulder.angular_velocity = 0.0
 
-	# Identify launch ownership.
-	if new_boulder.has_method("set_launch_state"):
-		new_boulder.set_launch_state(
+	if boulder.has_method("set_launch_state"):
+		boulder.set_launch_state(
 			"knight_launched",
 			self
 		)
 
-	# Ignore physical collision with launching Knight.
-	new_boulder.add_collision_exception_with(self)
+	boulder.add_collision_exception_with(self)
 
-	# Apply impulse.
-	var impulse: Vector2 = Vector2(
-		horizontal_impulse * attack_direction,
-		vertical_impulse
+	boulder.apply_central_impulse(
+		Vector2(
+			horizontal_impulse * attack_direction,
+			vertical_impulse
+		)
 	)
 
-	new_boulder.apply_central_impulse(impulse)
-
-	# Play directional launch sound.
 	if launch_sound != null:
-		launch_audio.play(launch_audio_offset)
+		launch_audio.play()
 
 
 # ==========================================
@@ -259,13 +235,11 @@ func _on_animation_finished() -> void:
 		is_attacking = false
 
 		sprite.play("idle")
-
-		# Begin cooldown after attack finishes.
 		attack_timer.start()
 
 
 # ==========================================
-# DAMAGE DETECTION
+# DAMAGE
 # ==========================================
 
 func _on_damage_area_body_entered(
@@ -286,6 +260,10 @@ func _on_damage_area_body_entered(
 	if body.linear_velocity.length() < minimum_damage_speed:
 		return
 
+	# Trigger the boulder's impact audio.
+	if body.has_method("play_impact_sound"):
+		body.play_impact_sound(true)
+
 	die()
 
 
@@ -302,13 +280,18 @@ func die() -> void:
 	is_attacking = false
 
 	attack_timer.stop()
-
-	# Stop charging sound.
 	charge_audio.stop()
 
-	# Disable physical collision.
 	body_collision.set_deferred("disabled", true)
 	damage_area.set_deferred("monitoring", false)
+
+	# Reuse LaunchAudio for the death sound.
+	if death_sound != null:
+
+		launch_audio.stop()
+		launch_audio.stream = death_sound
+		launch_audio.pitch_scale = death_audio_pitch
+		launch_audio.play()
 
 	if sprite.sprite_frames.has_animation("death"):
 		sprite.play("death")

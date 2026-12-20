@@ -10,10 +10,20 @@ extends Area2D
 
 
 # ==========================================
+# AUDIO SETTINGS
+# ==========================================
+
+@export var projectile_sound: AudioStream
+@export var projectile_audio_pitch: float = 1.0
+@export var projectile_audio_volume: float = -8.0
+
+
+# ==========================================
 # NODE REFERENCES
 # ==========================================
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var projectile_audio: AudioStreamPlayer2D = $ProjectileAudio
 
 
 # ==========================================
@@ -35,9 +45,16 @@ func _ready() -> void:
 
 	sprite.play()
 
+	# Configure and play directional audio.
+	if projectile_sound != null:
+		projectile_audio.stream = projectile_sound
+		projectile_audio.pitch_scale = projectile_audio_pitch
+		projectile_audio.volume_db = projectile_audio_volume
+		projectile_audio.play()
+
 	# Automatic cleanup.
 	get_tree().create_timer(lifetime).timeout.connect(
-		queue_free
+		_on_lifetime_expired
 	)
 
 
@@ -70,3 +87,12 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage(damage)
 
 	queue_free()
+
+
+# ==========================================
+# LIFETIME CLEANUP
+# ==========================================
+
+func _on_lifetime_expired() -> void:
+	if is_inside_tree():
+		queue_free()

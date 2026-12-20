@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ca64i5gk15xfc" path="res://Scripts/victory_cutscene.gd" id="1_gaoj1"]
 [ext_resource type="Texture2D" uid="uid://c4tnf2gofiwsq" path="res://Visual Assets/Tiled Beach Battle.png" id="2_pk86x"]
 [ext_resource type="Texture2D" uid="uid://ma0mrpw4tcao" path="res://Visual Assets/MortalityKeeperAttackorSpellAnimation.png" id="3_g036o"]
+[ext_resource type="AudioStream" uid="uid://ui77j7tnyx85" path="res://Sounds/victory cutscene.mp3" id="4_pk86x"]
 
 [node name="victory cutscene" type="Control" unique_id=1637953663]
 layout_mode = 3
@@ -54,5 +55,10 @@ Death will surely be pleased with your work, as are the populace for restoring t
 Hopefully future kings will take to heart just how dangerous pride and greed can be. That applies to eldritch phenomena as well.
 
 With this feat, you can now retire from your job as Mortality Keeper. "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1769202179]
+stream = ExtResource("4_pk86x")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

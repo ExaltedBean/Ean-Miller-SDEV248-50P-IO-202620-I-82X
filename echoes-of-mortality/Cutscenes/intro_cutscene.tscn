@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c4tnf2gofiwsq" path="res://Visual Assets/Tiled Beach Battle.png" id="1_mvugk"]
 [ext_resource type="Script" uid="uid://d11x7s0so460e" path="res://Scripts/intro_cutscene.gd" id="1_we0aj"]
 [ext_resource type="Texture2D" uid="uid://em82wtpso8c6" path="res://Visual Assets/MortalityKeeperWalkAnimation.png" id="2_we0aj"]
+[ext_resource type="AudioStream" uid="uid://dh3ecce0uecno" path="res://Sounds/Intro cutscene.mp3" id="4_qhpsq"]
 
 [node name="Intro cutscene" type="Control" unique_id=1101121636]
 layout_mode = 3
@@ -67,6 +68,12 @@ offset_right = 1118.0
 offset_bottom = 646.0
 theme_override_font_sizes/font_size = 30
 text = "Press to Continue"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1807668288]
+stream = ExtResource("4_qhpsq")
+volume_db = -12.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="ContinueButton" to="." method="_on_start_button_pressed"]

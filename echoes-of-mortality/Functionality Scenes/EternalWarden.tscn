@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://bsa28dic2ye4l" path="res://Scripts/eternal_warden.gd" id="1_1bp33"]
 [ext_resource type="Texture2D" uid="uid://cbn8fwvuhsycl" path="res://Visual Assets/EternalWardenAttackSpriteSheet.png" id="1_cxru2"]
 [ext_resource type="Texture2D" uid="uid://bub11xuoc7qbp" path="res://Visual Assets/EternalWardenDeathSpriteSheet.png" id="2_1bp33"]
+[ext_resource type="AudioStream" uid="uid://cf1pdft84sfko" path="res://Sounds/EternalWardenTeleport.mp3" id="2_ehshu"]
 [ext_resource type="Texture2D" uid="uid://cncw7ejsblufy" path="res://Visual Assets/EternalWardenIdleSpriteSheet.png" id="3_6drbb"]
+[ext_resource type="AudioStream" uid="uid://pipddjbrp4lp" path="res://Sounds/EternalWardenTeleportAppear.mp3" id="3_jkkow"]
+[ext_resource type="AudioStream" uid="uid://nklb0iiqtco5" path="res://Sounds/Bound Knight Punch Sound.mp3" id="4_da2xc"]
 [ext_resource type="Texture2D" uid="uid://b76ssls0eha7t" path="res://Visual Assets/EternalWardenDamageSpriteSheet.png" id="4_fx2up"]
+[ext_resource type="AudioStream" uid="uid://b2hyqojs66o31" path="res://Sounds/EternalWardenHurt.mp3" id="5_r6q2m"]
+[ext_resource type="AudioStream" uid="uid://cfp4x72kcfxu4" path="res://Sounds/EternalWardenDeath.mp3" id="6_y8awj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jyt71"]
 atlas = ExtResource("1_cxru2")
@@ -450,6 +455,12 @@ size = Vector2(75, 73)
 
 [node name="EternalWarden" type="Node2D" unique_id=1710294201]
 script = ExtResource("1_1bp33")
+death_audio_pitch = 0.5
+teleport_leave_sound = ExtResource("2_ehshu")
+teleport_arrive_sound = ExtResource("3_jkkow")
+attack_sound = ExtResource("4_da2xc")
+damage_sound = ExtResource("5_r6q2m")
+death_sound = ExtResource("6_y8awj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=861203318]
 position = Vector2(0, -25)
@@ -465,3 +476,7 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1004604338]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="TeleportAudio" type="AudioStreamPlayer2D" parent="." unique_id=551396660]
+
+[node name="CombatAudio" type="AudioStreamPlayer2D" parent="." unique_id=1124512651]

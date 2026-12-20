@@ -15,7 +15,7 @@ signal reversal_cooldown_started(duration: float)
 # MOVEMENT SETTINGS
 # ==========================================
 
-@export var movement_speed: float = 150.0
+@export var movement_speed: float = 250.0
 @export var ground_acceleration: float = 1800.0
 @export var air_acceleration: float = 1100.0
 
@@ -25,13 +25,10 @@ signal reversal_cooldown_started(duration: float)
 # ==========================================
 
 @export var jump_velocity: float = -380.0
-
 @export var rising_gravity: float = 650.0
 @export var falling_gravity: float = 350.0
-
 @export var apex_gravity: float = 180.0
 @export var apex_threshold: float = 65.0
-
 @export var maximum_fall_speed: float = 180.0
 
 
@@ -41,10 +38,12 @@ signal reversal_cooldown_started(duration: float)
 
 @export var maximum_health: int = 10
 @export var invulnerability_duration: float = 0.8
+@export var respawn_invulnerability_duration: float = 1.5
 
 var current_health: int = 10
 var is_invulnerable: bool = false
 var is_defeated: bool = false
+var invulnerability_token: int = 0
 
 
 # ==========================================
@@ -53,12 +52,11 @@ var is_defeated: bool = false
 
 @export var impulse_strength: float = 650.0
 @export var impulse_upward_strength: float = -300.0
-
 @export var impulse_cooldown: float = 1.0
 @export var impulse_range: float = 75.0
 
-# Animation frame at which the impulse activates.
-@export var impulse_activation_frame: int = 7
+# CORRECT ACTIVATION FRAME
+@export var impulse_activation_frame: int = 8
 
 
 # ==========================================
@@ -67,13 +65,10 @@ var is_defeated: bool = false
 
 @export var reversal_cooldown: float = 1.5
 @export var reversal_range: float = 110.0
-
 @export var reversal_window: float = 0.25
 @export var reversal_minimum_speed: float = 70.0
-
 @export var reversal_upward_velocity: float = -80.0
-
-@export var reversal_activation_frame: int = 3
+@export var reversal_activation_frame: int = 1
 
 
 # ==========================================
@@ -99,13 +94,32 @@ const DEFEAT_CUTSCENE: String = (
 
 
 # ==========================================
-# OPTIONAL AUDIO
+# AUDIO SETTINGS
 # ==========================================
 
 @export var impulse_sound: AudioStream
 @export var reversal_sound: AudioStream
 
-@onready var ability_audio: AudioStreamPlayer2D = $AbilityAudio
+@export var walking_sound: AudioStream
+@export var jump_sound: AudioStream
+@export var landing_sound: AudioStream
+@export var damage_sound: AudioStream
+@export var defeat_sound: AudioStream
+
+@export_range(0.5, 2.0, 0.05)
+var walking_audio_pitch: float = 1.0
+
+@export_range(0.5, 2.0, 0.05)
+var character_audio_pitch: float = 1.0
+
+@export_range(0.5, 3.0, 0.05)
+var landing_audio_pitch: float = 1.5
+
+@export var walking_audio_volume: float = -6.0
+@export var character_audio_volume: float = -3.0
+
+@export var landing_audio_volume: float = -8.0
+@export var landing_audio_duration: float = 0.2
 
 
 # ==========================================
@@ -117,6 +131,10 @@ const DEFEAT_CUTSCENE: String = (
 @onready var impulse_area: Area2D = $ImpulseArea
 @onready var reversal_area: Area2D = $ReversalArea
 
+@onready var ability_audio: AudioStreamPlayer2D = $AbilityAudio
+@onready var movement_audio: AudioStreamPlayer2D = $MovementAudio
+@onready var character_audio: AudioStreamPlayer2D = $CharacterAudio
+
 
 # ==========================================
 # INTERNAL VARIABLES
@@ -126,8 +144,10 @@ var facing_direction: int = 1
 
 var is_using_ability: bool = false
 var current_ability: String = ""
-
 var ability_activated: bool = false
+
+# Prevent frame signals during animation setup.
+var preparing_ability_animation: bool = false
 
 var impulse_remaining: float = 0.0
 var reversal_remaining: float = 0.0
@@ -138,13 +158,14 @@ var reversal_window_remaining: float = 0.0
 var original_impulse_area_x: float
 var original_reversal_area_x: float
 
-@export var respawn_invulnerability_duration: float = 1.5
+var landing_audio_token: int = 0
+
+
 # ==========================================
 # INITIALIZATION
 # ==========================================
 
 func _ready() -> void:
-
 	add_to_group("player")
 
 	maximum_health = maxi(maximum_health, 1)
@@ -161,10 +182,24 @@ func _ready() -> void:
 	impulse_area.monitoring = true
 	reversal_area.monitoring = true
 
-	sprite.frame_changed.connect(_on_sprite_frame_changed)
-	sprite.animation_finished.connect(_on_sprite_animation_finished)
+	sprite.frame_changed.connect(
+		_on_sprite_frame_changed
+	)
 
-	health_changed.emit(current_health, maximum_health)
+	sprite.animation_finished.connect(
+		_on_sprite_animation_finished
+	)
+
+	movement_audio.stream = walking_sound
+	movement_audio.volume_db = walking_audio_volume
+	movement_audio.pitch_scale = walking_audio_pitch
+
+	character_audio.volume_db = character_audio_volume
+
+	health_changed.emit(
+		current_health,
+		maximum_health
+	)
 
 	update_facing_direction()
 
@@ -174,11 +209,12 @@ func _ready() -> void:
 # ==========================================
 
 func _physics_process(delta: float) -> void:
-
 	if is_defeated:
 		return
 
 	update_cooldowns(delta)
+
+	var previously_grounded: bool = is_on_floor()
 
 	handle_gravity(delta)
 	handle_jump()
@@ -186,18 +222,21 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	if not previously_grounded and is_on_floor():
+		play_landing_sound()
+
 	handle_ability_input()
 	update_reversal_window(delta)
 
 	update_animation()
+	update_walking_audio()
 
 
 # ==========================================
-# FLOATING GRAVITY
+# GRAVITY
 # ==========================================
 
 func handle_gravity(delta: float) -> void:
-
 	if is_on_floor():
 		return
 
@@ -225,17 +264,16 @@ func handle_gravity(delta: float) -> void:
 # ==========================================
 
 func handle_jump() -> void:
-
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+		play_character_sound(jump_sound)
 
 
 # ==========================================
-# HORIZONTAL MOVEMENT
+# MOVEMENT
 # ==========================================
 
 func handle_movement(delta: float) -> void:
-
 	var direction: float = Input.get_axis(
 		"move_left",
 		"move_right"
@@ -255,13 +293,11 @@ func handle_movement(delta: float) -> void:
 	)
 
 	if direction != 0:
-
 		facing_direction = int(sign(direction))
 		update_facing_direction()
 
 
 func update_facing_direction() -> void:
-
 	sprite.flip_h = facing_direction == -1
 
 	impulse_area.position.x = (
@@ -272,34 +308,81 @@ func update_facing_direction() -> void:
 		original_reversal_area_x * facing_direction
 	)
 
+
 # ==========================================
-# RESPAWN INVULNERABILITY
+# WALKING AUDIO
 # ==========================================
 
-func start_respawn_invulnerability() -> void:
-	if is_defeated:
+func update_walking_audio() -> void:
+	var should_play: bool = (
+		is_on_floor()
+		and abs(velocity.x) > 5.0
+		and not is_defeated
+	)
+
+	if should_play and walking_sound != null:
+		if not movement_audio.playing:
+			movement_audio.play()
+
+	else:
+		if movement_audio.playing:
+			movement_audio.stop()
+
+
+# ==========================================
+# CHARACTER AUDIO
+# ==========================================
+
+func play_character_sound(sound: AudioStream) -> void:
+	if sound == null:
 		return
 
-	is_invulnerable = true
+	landing_audio_token += 1
 
-	# Give the player a visual indication.
-	sprite.modulate = Color(0.5, 0.8, 1.0, 0.7)
+	character_audio.stop()
+	character_audio.stream = sound
+	character_audio.pitch_scale = character_audio_pitch
+	character_audio.volume_db = character_audio_volume
+	character_audio.play()
+
+
+# ==========================================
+# LANDING AUDIO
+# ==========================================
+
+func play_landing_sound() -> void:
+	if landing_sound == null:
+		return
+
+	landing_audio_token += 1
+	var token: int = landing_audio_token
+
+	character_audio.stop()
+
+	character_audio.stream = landing_sound
+	character_audio.pitch_scale = landing_audio_pitch
+	character_audio.volume_db = landing_audio_volume
+
+	character_audio.play()
 
 	await get_tree().create_timer(
-		respawn_invulnerability_duration
+		maxf(landing_audio_duration, 0.01)
 	).timeout
 
-	if not is_inside_tree() or is_defeated:
+	if not is_inside_tree():
 		return
 
-	sprite.modulate = Color.WHITE
-	is_invulnerable = false
+	if token != landing_audio_token:
+		return
+
+	character_audio.stop()
+
+
 # ==========================================
 # ABILITY INPUT
 # ==========================================
 
 func handle_ability_input() -> void:
-
 	if is_using_ability:
 		return
 
@@ -311,12 +394,49 @@ func handle_ability_input() -> void:
 
 
 # ==========================================
+# RELIABLE ABILITY ANIMATION START
+# ==========================================
+
+func begin_ability_animation(
+	animation_name: String
+) -> void:
+
+	if not sprite.sprite_frames.has_animation(animation_name):
+		push_warning(
+			"Missing ability animation: " + animation_name
+		)
+		return
+
+	# Ignore frame changes caused by resetting
+	# the animation.
+	preparing_ability_animation = true
+
+	# Apply the corrected sprite transform.
+	sprite.position = ability_sprite_position
+	sprite.scale = ability_sprite_scale
+
+	# Stop previous animation.
+	sprite.stop()
+
+	# Select the correct animation.
+	sprite.animation = animation_name
+
+	# Reset frame and animation progress.
+	sprite.set_frame_and_progress(0, 0.0)
+
+	# Start playback from frame zero.
+	sprite.play(animation_name)
+
+	# Frame signals are now allowed again.
+	preparing_ability_animation = false
+
+
+# ==========================================
 # IMPULSE
 # ==========================================
 
 func start_impulse() -> void:
-
-	if impulse_remaining > 0:
+	if impulse_remaining > 0.0 or is_using_ability:
 		return
 
 	is_using_ability = true
@@ -329,19 +449,29 @@ func start_impulse() -> void:
 		impulse_cooldown
 	)
 
-	play_animation("attack")
+	begin_ability_animation("attack")
 
-	# Support immediate activation.
+	# Frame 0 activation is supported,
+	# but the default is frame 8.
 	if impulse_activation_frame == 0:
 		activate_impulse()
 
 
 func activate_impulse() -> void:
-
 	if ability_activated:
 		return
 
 	ability_activated = true
+
+	# Both sound and physics activate here.
+	play_ability_sound(impulse_sound)
+
+	print(
+		"IMPULSE ACTIVATED | Frame: ",
+		sprite.frame,
+		" | Expected: ",
+		impulse_activation_frame
+	)
 
 	var target: RigidBody2D = find_physics_target(
 		impulse_area,
@@ -349,11 +479,8 @@ func activate_impulse() -> void:
 		false
 	)
 
-	# Play the magical impulse sound.
-	play_ability_sound(impulse_sound)
-
 	if target == null:
-			return
+		return
 
 	var impulse: Vector2 = Vector2(
 		impulse_strength * facing_direction,
@@ -368,16 +495,13 @@ func activate_impulse() -> void:
 			self
 		)
 
-	play_ability_sound(impulse_sound)
-
 
 # ==========================================
 # REVERSAL
 # ==========================================
 
 func start_reversal() -> void:
-
-	if reversal_remaining > 0:
+	if reversal_remaining > 0.0 or is_using_ability:
 		return
 
 	is_using_ability = true
@@ -390,14 +514,13 @@ func start_reversal() -> void:
 		reversal_cooldown
 	)
 
-	play_animation("spell")
+	begin_ability_animation("spell")
 
 	if reversal_activation_frame == 0:
 		activate_reversal()
 
 
 func activate_reversal() -> void:
-
 	if ability_activated:
 		return
 
@@ -412,7 +535,6 @@ func activate_reversal() -> void:
 
 
 func update_reversal_window(delta: float) -> void:
-
 	if not reversal_active:
 		return
 
@@ -425,7 +547,6 @@ func update_reversal_window(delta: float) -> void:
 
 
 func check_reversal_targets() -> void:
-
 	if not reversal_active:
 		return
 
@@ -444,8 +565,6 @@ func check_reversal_targets() -> void:
 
 
 func reverse_object(target: RigidBody2D) -> void:
-
-	# Preserve the incoming horizontal speed.
 	var incoming_speed: float = abs(
 		target.linear_velocity.x
 	)
@@ -455,13 +574,11 @@ func reverse_object(target: RigidBody2D) -> void:
 		reversal_minimum_speed
 	)
 
-	# Send the object away from the player.
 	var target_velocity: Vector2 = Vector2(
 		new_horizontal_speed * facing_direction,
 		reversal_upward_velocity
 	)
 
-	# Calculate the impulse needed to change momentum.
 	var required_impulse: Vector2 = (
 		target_velocity - target.linear_velocity
 	) * target.mass
@@ -476,7 +593,7 @@ func reverse_object(target: RigidBody2D) -> void:
 
 
 # ==========================================
-# PHYSICS TARGET DETECTION
+# TARGET DETECTION
 # ==========================================
 
 func find_physics_target(
@@ -497,13 +614,14 @@ func find_physics_target(
 			continue
 
 		var distance: float = (
-			global_position.distance_to(body.global_position)
+			global_position.distance_to(
+				body.global_position
+			)
 		)
 
 		if distance > maximum_range:
 			continue
 
-		# Target must be in front of the player.
 		var horizontal_difference: float = (
 			body.global_position.x - global_position.x
 		)
@@ -513,7 +631,6 @@ func find_physics_target(
 
 		if require_incoming:
 
-			# Object must be moving toward the player.
 			if body.linear_velocity.x * facing_direction >= 0:
 				continue
 
@@ -528,42 +645,71 @@ func find_physics_target(
 
 
 # ==========================================
-# ABILITY ANIMATION EVENTS
+# FRAME-BASED ABILITY ACTIVATION
 # ==========================================
 
 func _on_sprite_frame_changed() -> void:
 
+	# Ignore animation setup/reset signals.
+	if preparing_ability_animation:
+		return
+
 	if not is_using_ability:
 		return
 
-	if current_ability == "impulse":
+	if ability_activated:
+		return
 
-		if sprite.animation == "attack":
-			if sprite.frame >= impulse_activation_frame:
+	match current_ability:
+
+		"impulse":
+
+			if sprite.animation != "attack":
+				return
+
+			# Activate only on the specified frame.
+			if sprite.frame == impulse_activation_frame:
 				activate_impulse()
 
-	elif current_ability == "reversal":
+		"reversal":
 
-		if sprite.animation == "spell":
-			if sprite.frame >= reversal_activation_frame:
+			if sprite.animation != "spell":
+				return
+
+			if sprite.frame == reversal_activation_frame:
 				activate_reversal()
 
 
-func _on_sprite_animation_finished() -> void:
+# ==========================================
+# ABILITY ANIMATION COMPLETION
+# ==========================================
 
+func _on_sprite_animation_finished() -> void:
 	if is_defeated:
 		return
 
 	if sprite.animation == "attack":
 
-		if not ability_activated:
+		# Safety fallback only if the configured
+		# frame was never reached.
+		if is_using_ability \
+		and current_ability == "impulse" \
+		and not ability_activated:
+
+			push_warning(
+				"Impulse activation frame was not reached."
+			)
+
 			activate_impulse()
 
 		finish_ability()
 
 	elif sprite.animation == "spell":
 
-		if not ability_activated:
+		if is_using_ability \
+		and current_ability == "reversal" \
+		and not ability_activated:
+
 			activate_reversal()
 
 		finish_ability()
@@ -574,14 +720,18 @@ func finish_ability() -> void:
 	current_ability = ""
 	ability_activated = false
 
-	# Switch to the appropriate normal animation first.
+	# Switch to normal animation before
+	# restoring the normal sprite transform.
 	if not is_on_floor():
+
 		if velocity.y < 0:
 			play_animation("hover_jump")
 		else:
 			play_animation("hover_descend")
+
 	elif abs(velocity.x) > 5.0:
 		play_animation("walk")
+
 	else:
 		play_animation("idle")
 
@@ -604,24 +754,23 @@ func update_cooldowns(delta: float) -> void:
 
 
 # ==========================================
-# OPTIONAL AUDIO
+# ABILITY AUDIO
 # ==========================================
 
 func play_ability_sound(sound: AudioStream) -> void:
-
 	if sound == null:
 		return
 
+	ability_audio.stop()
 	ability_audio.stream = sound
 	ability_audio.play()
 
 
 # ==========================================
-# HEALTH AND DAMAGE
+# HEALTH
 # ==========================================
 
 func take_damage(amount: int) -> void:
-
 	if is_defeated or is_invulnerable:
 		return
 
@@ -640,21 +789,52 @@ func take_damage(amount: int) -> void:
 
 	if current_health <= 0:
 		defeat()
+
 	else:
+		play_character_sound(damage_sound)
 		start_invulnerability()
 
 
+# ==========================================
+# INVULNERABILITY
+# ==========================================
+
 func start_invulnerability() -> void:
+	begin_invulnerability(
+		invulnerability_duration,
+		Color(1.0, 0.5, 0.5)
+	)
+
+
+func start_respawn_invulnerability() -> void:
+	begin_invulnerability(
+		respawn_invulnerability_duration,
+		Color(0.5, 0.8, 1.0, 0.7)
+	)
+
+
+func begin_invulnerability(
+	duration: float,
+	visual_color: Color
+) -> void:
+
+	if is_defeated:
+		return
+
+	invulnerability_token += 1
+	var token: int = invulnerability_token
 
 	is_invulnerable = true
-
-	sprite.modulate = Color(1.0, 0.5, 0.5)
+	sprite.modulate = visual_color
 
 	await get_tree().create_timer(
-		maxf(invulnerability_duration, 0.01)
+		maxf(duration, 0.01)
 	).timeout
 
 	if not is_inside_tree() or is_defeated:
+		return
+
+	if token != invulnerability_token:
 		return
 
 	sprite.modulate = Color.WHITE
@@ -662,16 +842,18 @@ func start_invulnerability() -> void:
 
 
 # ==========================================
-# DEFEAT SEQUENCE
+# DEFEAT
 # ==========================================
 
 func defeat() -> void:
-
 	if is_defeated:
 		return
 
 	is_defeated = true
 	is_invulnerable = true
+
+	invulnerability_token += 1
+	landing_audio_token += 1
 
 	is_using_ability = false
 	reversal_active = false
@@ -679,7 +861,12 @@ func defeat() -> void:
 	velocity = Vector2.ZERO
 	sprite.modulate = Color.WHITE
 
+	movement_audio.stop()
+	ability_audio.stop()
+
 	restore_sprite_transform()
+
+	play_character_sound(defeat_sound)
 
 	player_defeated.emit()
 
@@ -697,9 +884,6 @@ func defeat() -> void:
 			sprite.sprite_frames.get_frame_count("defeat") - 1
 		)
 
-	else:
-		push_warning("Missing defeat animation.")
-
 	await get_tree().create_timer(
 		defeat_frame_hold,
 		true
@@ -713,11 +897,10 @@ func defeat() -> void:
 
 
 # ==========================================
-# ANIMATIONS
+# ANIMATION CONTROL
 # ==========================================
 
 func update_animation() -> void:
-
 	if is_defeated or is_using_ability:
 		return
 
@@ -736,7 +919,6 @@ func update_animation() -> void:
 
 
 func play_animation(animation_name: String) -> void:
-
 	if not sprite.sprite_frames.has_animation(animation_name):
 		return
 
@@ -753,6 +935,5 @@ func play_animation(animation_name: String) -> void:
 
 
 func restore_sprite_transform() -> void:
-
 	sprite.position = normal_sprite_position
 	sprite.scale = normal_sprite_scale

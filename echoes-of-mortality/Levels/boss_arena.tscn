@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://crvhcn4ckok41" path="res://Functionality Scenes/hud.tscn" id="6_wyr0m"]
 [ext_resource type="PackedScene" uid="uid://qcmesekiktrw" path="res://Functionality Scenes/EternalWarden.tscn" id="7_tox42"]
 [ext_resource type="Script" uid="uid://cm666b67i3c2y" path="res://Scripts/fall_zone.gd" id="8_6vop5"]
+[ext_resource type="AudioStream" uid="uid://bq1dv0acy0fjb" path="res://Sounds/boss intro.mp3" id="10_lpo76"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdiin"]
 texture = ExtResource("3_lpo76")
@@ -159,3 +160,9 @@ script = ExtResource("8_6vop5")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=1034546390]
 position = Vector2(2189, 775)
 shape = SubResource("RectangleShape2D_8356q")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1831352305]
+stream = ExtResource("10_lpo76")
+volume_db = -12.0
+autoplay = true
+parameters/looping = true

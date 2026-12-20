@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c4rxtfd000h4d" path="res://Visual Assets/EternalWardenSpellSpriteSheet.png" id="1_bs0ta"]
 [ext_resource type="Script" uid="uid://dmon8v2podjda" path="res://Scripts/magic_projectile.gd" id="1_goshq"]
+[ext_resource type="AudioStream" uid="uid://b2te60kf0cqje" path="res://Sounds/MagicSpell.mp3" id="2_36ch1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_goshq"]
 atlas = ExtResource("1_bs0ta")
@@ -74,6 +75,8 @@ size = Vector2(108, 50)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_goshq")
+projectile_sound = ExtResource("2_36ch1")
+projectile_audio_volume = -20.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=328211747 groups=["magie_projectiles"]]
 sprite_frames = SubResource("SpriteFrames_h8aii")
@@ -82,3 +85,7 @@ frame_progress = 0.12528932
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344117945 groups=["magie_projectiles"]]
 position = Vector2(7, 11)
 shape = SubResource("RectangleShape2D_0rg8a")
+
+[node name="ProjectileAudio" type="AudioStreamPlayer2D" parent="." unique_id=1203784600]
+volume_db = -20.0
+max_distance = 700.0

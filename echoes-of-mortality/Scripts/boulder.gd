@@ -6,8 +6,22 @@ extends RigidBody2D
 
 @export var lifetime: float = 12.0
 @export var player_damage: int = 2
+@export var debug_collisions: bool = false
 
-@export var debug_collisions: bool = true
+
+# ==========================================
+# IMPACT AUDIO SETTINGS
+# ==========================================
+
+@export var impact_sound: AudioStream
+
+@export var minimum_impact_speed: float = 100.0
+@export var impact_audio_cooldown: float = 0.3
+
+@export var impact_audio_volume: float = -4.0
+
+@export_range(0.5, 2.0, 0.05)
+var impact_audio_pitch: float = 1.0
 
 
 # ==========================================
@@ -25,6 +39,8 @@ var launch_source: Node = null
 var has_hit_player: bool = false
 var lifetime_timer: Timer
 
+var impact_cooldown_remaining: float = 0.0
+
 
 # ==========================================
 # INITIALIZATION
@@ -32,17 +48,14 @@ var lifetime_timer: Timer
 
 func _ready() -> void:
 
-	# Enable physics collision detection.
 	contact_monitor = true
 	max_contacts_reported = 8
 
-	# Enable continuous collision detection.
 	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
 
-	# Connect collision signal.
 	body_entered.connect(_on_body_entered)
 
-	# Create lifetime timer.
+	# Lifetime timer.
 	lifetime_timer = Timer.new()
 	lifetime_timer.name = "LifetimeTimer"
 	lifetime_timer.one_shot = true
@@ -59,6 +72,18 @@ func _ready() -> void:
 
 
 # ==========================================
+# PHYSICS PROCESS
+# ==========================================
+
+func _physics_process(delta: float) -> void:
+
+	impact_cooldown_remaining = maxf(
+		impact_cooldown_remaining - delta,
+		0.0
+	)
+
+
+# ==========================================
 # LAUNCH OWNERSHIP
 # ==========================================
 
@@ -71,7 +96,10 @@ func set_launch_state(
 	launch_source = source
 
 	if debug_collisions:
-		print("Boulder launch state changed to: ", launch_state)
+		print(
+			"Boulder launch state changed to: ",
+			launch_state
+		)
 
 
 func reset_launch_state() -> void:
@@ -92,6 +120,12 @@ func _on_body_entered(body: Node) -> void:
 	if has_hit_player:
 		return
 
+	var impact_speed: float = linear_velocity.length()
+
+	# Play impact sound on physical collisions.
+	if impact_speed >= minimum_impact_speed:
+		play_impact_sound()
+
 	# Check whether the object is the player.
 	if not body.is_in_group("player"):
 		return
@@ -101,41 +135,53 @@ func _on_body_entered(body: Node) -> void:
 
 	# Only Knight-launched boulders damage the player.
 	if launch_state != "knight_launched":
-
-		if debug_collisions:
-			print(
-				"Boulder ignored. Launch state: ",
-				launch_state
-			)
-
 		return
 
-	# Prevent duplicate hits.
 	has_hit_player = true
 
-	if debug_collisions:
-		print("Valid Knight boulder hit!")
-
-	# Apply damage if the player has a health system.
 	if body.has_method("take_damage"):
 		body.take_damage(player_damage)
 
-		if debug_collisions:
-			print("Damage applied: ", player_damage)
-
-	else:
-		if debug_collisions:
-			print(
-                "Player has no take_damage() method yet."
-			)
-
-	# Remove boulder after hitting player.
-	print("DESPAWNING BOULDER: ", name)
-
-	hide()
-	set_deferred("collision_layer", 0)
-	set_deferred("collision_mask", 0)
+	# Despawn immediately.
 	queue_free()
+
+
+# ==========================================
+# IMPACT AUDIO
+# ==========================================
+
+func play_impact_sound(force_play: bool = false) -> void:
+
+	if impact_sound == null:
+		return
+
+	if not force_play:
+		if impact_cooldown_remaining > 0.0:
+			return
+
+	impact_cooldown_remaining = impact_audio_cooldown
+
+	# Create a temporary positional audio player.
+	var sound_player := AudioStreamPlayer2D.new()
+
+	sound_player.stream = impact_sound
+	sound_player.volume_db = impact_audio_volume
+	sound_player.pitch_scale = impact_audio_pitch
+
+	sound_player.max_distance = 700.0
+
+	# Parent it to the current level rather than
+	# the boulder, so it survives boulder deletion.
+	get_tree().current_scene.add_child(sound_player)
+
+	sound_player.global_position = global_position
+
+	# Automatically remove after playback.
+	sound_player.finished.connect(
+		sound_player.queue_free
+	)
+
+	sound_player.play()
 
 
 # ==========================================

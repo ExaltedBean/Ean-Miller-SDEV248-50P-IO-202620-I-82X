@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://jslx3eb00lca" path="res://Visual Assets/PressurePlate.png" id="1_0dryd"]
 [ext_resource type="Script" uid="uid://dgpx4xd5st1g0" path="res://Scripts/pressure_plate.gd" id="1_op53l"]
+[ext_resource type="AudioStream" uid="uid://67as42ybbjj7" path="res://Sounds/pressureplateclick.mp3" id="2_vac44"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dryd"]
 atlas = ExtResource("1_0dryd")
@@ -38,6 +39,8 @@ size = Vector2(44, 12)
 
 [node name="PressurePlate" type="StaticBody2D" unique_id=1076017699]
 script = ExtResource("1_op53l")
+activation_sound = ExtResource("2_vac44")
+deactivation_sound = ExtResource("2_vac44")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574870044]
 position = Vector2(0, -26)
@@ -56,3 +59,8 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CrateDetectionArea" unique_id=1140252397]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_h8aii")
+
+[node name="PlateAudio" type="AudioStreamPlayer2D" parent="." unique_id=734804579]
+stream = ExtResource("2_vac44")
+volume_db = -12.0
+max_distance = 700.0

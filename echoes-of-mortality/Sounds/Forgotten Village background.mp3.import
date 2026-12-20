@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddfuo7lpd1oht"
+path="res://.godot/imported/Forgotten Village background.mp3-c6c5ff071b4ac02411c1110af8f60939.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Forgotten Village background.mp3"
+dest_files=["res://.godot/imported/Forgotten Village background.mp3-c6c5ff071b4ac02411c1110af8f60939.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

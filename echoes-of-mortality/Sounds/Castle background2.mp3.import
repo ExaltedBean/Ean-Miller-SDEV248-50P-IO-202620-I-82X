@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cctqqtyccus22"
+path="res://.godot/imported/Castle background2.mp3-daafa62bcdd4cfe3f7eaf10c036f9554.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Castle background2.mp3"
+dest_files=["res://.godot/imported/Castle background2.mp3-daafa62bcdd4cfe3f7eaf10c036f9554.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

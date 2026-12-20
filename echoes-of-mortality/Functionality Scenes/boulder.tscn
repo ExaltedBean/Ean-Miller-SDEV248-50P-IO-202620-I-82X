@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bdl2uq68gdfxc" path="res://Visual Assets/boulder.png" id="1_dty5o"]
 [ext_resource type="Script" uid="uid://bqe62buui6pud" path="res://Scripts/boulder.gd" id="1_qe3rm"]
+[ext_resource type="AudioStream" uid="uid://fmklypmxwp4l" path="res://Sounds/BoulderCollisionOrStop.mp3" id="2_nifnn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rfktq"]
 friction = 0.4
@@ -20,9 +21,13 @@ max_contacts_reported = 4
 linear_damp_mode = 1
 linear_damp = 0.7
 script = ExtResource("1_qe3rm")
+impact_sound = ExtResource("2_nifnn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=787684327]
 texture = ExtResource("1_dty5o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1210733701]
 shape = SubResource("CircleShape2D_h8aii")
+
+[node name="ImpactAudio" type="AudioStreamPlayer2D" parent="." unique_id=677018818]
+max_distance = 700.0

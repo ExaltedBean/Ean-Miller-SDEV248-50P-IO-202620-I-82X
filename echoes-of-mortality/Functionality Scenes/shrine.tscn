@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d4m4aolq8rlh7" path="res://Visual Assets/Forgotten Village TileSet.png" id="1_7m7in"]
 [ext_resource type="Script" uid="uid://brvcfk0toa5uu" path="res://Scripts/shrine.gd" id="1_53rre"]
+[ext_resource type="AudioStream" uid="uid://c52p5pn8a7op6" path="res://Sounds/shrine activates.mp3" id="2_ugqk5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53rre"]
 atlas = ExtResource("1_7m7in")
@@ -37,6 +38,8 @@ size = Vector2(44, 35)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_53rre")
+activation_sound = ExtResource("2_ugqk5")
+save_sound = ExtResource("2_ugqk5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1478006383]
 position = Vector2(0, -64)
@@ -56,3 +59,6 @@ offset_top = -91.0
 offset_right = 31.0
 offset_bottom = -68.0
 text = "[E] Save"
+
+[node name="ShrineAudio" type="AudioStreamPlayer2D" parent="." unique_id=1626860344]
+max_distance = 700.0

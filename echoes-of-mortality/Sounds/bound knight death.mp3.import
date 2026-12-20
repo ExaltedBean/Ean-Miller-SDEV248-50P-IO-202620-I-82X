@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ci14qtrmk84dd"
+path="res://.godot/imported/bound knight death.mp3-2485cc0afce780e195a8689b3653ce68.mp3str"
+
+[deps]
+
+source_file="res://Sounds/bound knight death.mp3"
+dest_files=["res://.godot/imported/bound knight death.mp3-2485cc0afce780e195a8689b3653ce68.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

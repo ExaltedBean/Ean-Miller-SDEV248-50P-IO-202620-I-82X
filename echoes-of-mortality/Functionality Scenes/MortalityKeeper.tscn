@@ -7,8 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://b72ye5eia5e8e" path="res://Visual Assets/MortalityKeeperHoverDescentAnimation.png" id="3_ecy5g"]
 [ext_resource type="AudioStream" uid="uid://7yik51lxquax" path="res://Sounds/Reversal.mp3" id="3_hic5m"]
 [ext_resource type="Texture2D" uid="uid://cntaktnh04q47" path="res://Visual Assets/MortalityKeeperHoverJumpAnimation.png" id="4_bka1b"]
+[ext_resource type="AudioStream" uid="uid://b8ww0ukx0jcri" path="res://Sounds/MortalityKeeperWalkCycle.mp3" id="4_u12nr"]
+[ext_resource type="AudioStream" uid="uid://cxqmolfvkao4l" path="res://Sounds/hoverjump.mp3" id="5_brqmu"]
 [ext_resource type="Texture2D" uid="uid://b1skx4gutlq63" path="res://Visual Assets/MortalityKeeperIdleAnimation.png" id="5_cekl3"]
 [ext_resource type="Texture2D" uid="uid://bn4vd7fgvpwgv" path="res://Visual Assets/MortalityKeeperRunAnimation.png" id="6_xog8l"]
+[ext_resource type="AudioStream" uid="uid://6hhd0f50552p" path="res://Sounds/MortalityKeeperHurt.mp3" id="6_yrmd5"]
+[ext_resource type="AudioStream" uid="uid://dws40wncpd0e5" path="res://Sounds/MortalityKeeperDeath.mp3" id="7_j1avs"]
 [ext_resource type="Texture2D" uid="uid://em82wtpso8c6" path="res://Visual Assets/MortalityKeeperWalkAnimation.png" id="7_nb5ko"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6mrn3"]
@@ -650,6 +654,11 @@ collision_mask = 13
 script = ExtResource("1_eytm6")
 impulse_sound = ExtResource("2_bbnet")
 reversal_sound = ExtResource("3_hic5m")
+walking_sound = ExtResource("4_u12nr")
+jump_sound = ExtResource("5_brqmu")
+landing_sound = ExtResource("4_u12nr")
+damage_sound = ExtResource("6_yrmd5")
+defeat_sound = ExtResource("7_j1avs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=451196955]
 sprite_frames = SubResource("SpriteFrames_h8aii")
@@ -677,3 +686,7 @@ shape = SubResource("RectangleShape2D_drdpb")
 
 [node name="AbilityAudio" type="AudioStreamPlayer2D" parent="." unique_id=1111744313]
 max_distance = 700.0
+
+[node name="MovementAudio" type="AudioStreamPlayer2D" parent="." unique_id=279028818]
+
+[node name="CharacterAudio" type="AudioStreamPlayer2D" parent="." unique_id=790504130]
